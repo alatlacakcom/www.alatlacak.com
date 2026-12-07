@@ -1,0 +1,208 @@
+---
+import CTABanner from "@/components/cta-banner";
+import Footer from "@/components/Footer.astro";
+import HLRLookup from "@/components/hlr-lookup";
+import Navbar from "@/components/navbar/navbar";
+import Section from "@/components/Section.astro";
+import WhatsAppButton from "@/components/whatsapp-button";
+import Layout from "@/layouts/Layout.astro";
+
+const title = "Lacak Nomor HP Online: Cek Operator & Status Nomor";
+const description =
+  "Lacak nomor HP online untuk cek operator seluler, status aktif nomor, dan info jaringan. Masukkan nomor dan dapatkan hasilnya langsung di browser.";
+
+const faqItems = [
+  {
+    question: "Apakah lacak nomor bisa menunjukkan lokasi GPS pemiliknya?",
+    answer:
+      "Tidak. Lacak nomor di AlatLacak.com membaca data HLR operator, yaitu wilayah registrasi kartu SIM. Hasilnya menunjukkan perkiraan area asal nomor, bukan titik lokasi GPS atau posisi real-time pemilik.",
+  },
+  {
+    question: "Berapa lama waktu yang dibutuhkan untuk cek nomor HP?",
+    answer:
+      "Hanya hitungan detik. Setelah nomor dimasukkan, sistem langsung menampilkan operator, status aktif, dan info jaringan lainnya.",
+  },
+  {
+    question: "Apakah hasil cek operator dan status nomor selalu akurat?",
+    answer:
+      "Hasil bergantung pada data registrasi operator. Status dan operator mengacu pada data HLR saat pengecekan, sehingga bisa berubah bila nomor dipindahkan ke operator lain.",
+  },
+  {
+    question: "Bisakah cek nomor HP yang dipakai WhatsApp atau media sosial lain?",
+    answer:
+      "Anda tetap bisa memeriksa operator dan status nomor yang dipakai akun tersebut. Namun lokasi akun, pesan pribadi, atau identitas penggunanya tidak bisa diketahui hanya dari nomor.",
+  },
+  {
+    question: "Apakah cek nomor HP aman dan legal di Indonesia?",
+    answer:
+      "Mengecek status dan operator sebuah nomor menghasilkan informasi jaringan, bukan identitas pemiliknya. Namun, memakai hasil pengecekan untuk menguntit, mengganggu, atau melacak seseorang tanpa izinnya dapat melanggar hukum dan aturan perlindungan data pribadi di Indonesia. Gunakan layanan ini hanya untuk keperluan yang sah. Untuk persoalan hukum tertentu, konsultasikan dengan penasihat hukum.",
+  },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+---
+
+<Layout title={title} description={description} canonicalPath="/lacak-nomor">
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <Navbar client:load />
+  <main id="main" class="pt-16 xs:pt-20 sm:pt-24">
+    <Section>
+      <div class="mx-auto max-w-3xl text-center">
+        <h1 class="text-4xl xs:text-5xl sm:text-6xl font-bold tracking-tight">
+          Lacak Nomor HP: Cek Operator dan Status Nomor
+        </h1>
+        <p class="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
+          Ingin tahu nomor ini operator apa dan apakah masih aktif? Masukkan nomor HP di
+          bawah, dan AlatLacak.com akan menampilkan operator seluler, status nomor, serta
+          info jaringan lainnya dalam hitungan detik.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-10 w-full max-w-(--breakpoint-lg)">
+        <HLRLookup client:load />
+      </div>
+    </Section>
+
+    <Section background="muted">
+      <article
+        class="prose prose-lg max-w-3xl mx-auto dark:prose-invert [&_a]:text-blue-600 [&_a]:dark:text-blue-400 [&_a]:underline [&_a]:decoration-blue-600/30 [&_a]:dark:decoration-blue-400/30 [&_a]:underline-offset-2 [&_a]:hover:text-blue-700 [&_a]:dark:hover:text-blue-300 [&_a]:hover:decoration-blue-600/60 [&_a]:dark:hover:decoration-blue-400/60 [&_a]:transition-all [&_a]:duration-200"
+      >
+        <h2>Kapan Perlu Cek Nomor HP?</h2>
+        <p>
+          Ada beberapa situasi di mana memeriksa nomor tidak dikenal sangat membantu. Paling
+          umum adalah panggilan masuk dari nomor yang tidak tersimpan — bisa jadi kurir,
+          salah sambung, atau penipu. Selain itu, pesan singkat atau WhatsApp yang mengaku
+          dari bank, marketplace, atau instansi tertentu patut diverifikasi sebelum Anda
+          menanggapi. Calon pembeli atau pelanggan baru di toko online juga sering dicek
+          terlebih dahulu untuk memastikan nomornya valid.
+        </p>
+        <p>
+          Prinsipnya sederhana: jangan langsung percaya klaim penelepon. Seseorang bisa saja
+          mengaku dari Jakarta padahal operatornya berbeda. Dengan cek nomor, Anda mendapat
+          gambaran awal sebelum memutuskan untuk menelepon balik, membalas pesan, atau
+          mengabaikannya.
+        </p>
+
+        <h2>Apa yang Ditampilkan Saat Cek Nomor?</h2>
+        <p>
+          AlatLacak.com membaca data HLR (Home Location Register) milik operator seluler.
+          Dari nomor yang Anda masukkan, sistem menampilkan operator (Telkomsel, Indosat,
+          XL, Tri, Smartfren, dan lainnya), status apakah nomor masih aktif di jaringan,
+          serta info jaringan pendukung lainnya. Hasil ini muncul dalam hitungan detik
+          tanpa perlu instal aplikasi apa pun.
+        </p>
+        <p>
+          Informasi tersebut cukup untuk menjawab pertanyaan paling dasar: nomor ini milik
+          operator apa, masih aktif atau tidak, dan terdaftar dengan data jaringan seperti
+          apa. Untuk keperluan cek nomor HP sehari-hari, data ini sudah memadai.
+        </p>
+
+        <h2>Arti Status Aktif dan Tidak Aktif</h2>
+        <p>
+          Hasil pengecekan menampilkan status nomor dalam dua kondisi utama. Status
+          <strong> aktif</strong> berarti nomor terdaftar dan masih dikenali di sistem HLR
+          operator — kartu kemungkinan besar masih berfungsi atau baru nonaktif sementara.
+          Sebaliknya, status <strong>tidak aktif</strong> menandakan nomor tidak terdeteksi
+          di jaringan, misalnya karena kartu sudah dimatikan atau nomor tidak valid.
+        </p>
+        <p>
+          Perlu dicatat, status ini tidak memberi tahu sisa pulsa atau masa aktif paket.
+          Ia hanya menjawab satu pertanyaan: apakah nomor masih terdaftar di jaringan
+          operator atau tidak.
+        </p>
+
+        <h2>Jenis Nomor yang Bisa Dicek</h2>
+        <p>
+          Alat cek nomor HP ini khusus untuk nomor seluler Indonesia. Format yang didukung
+          adalah awalan <code>08xx</code>, format internasional <code>62xx</code>, maupun
+          <code>+62xx</code> — sistem menormalkan ketiganya ke format yang sama. Nomor
+          telepon rumah tetap tidak termasuk cakupan.
+        </p>
+        <p>
+          Panjang nomor yang diterima antara 10 sampai 15 digit setelah dibersihkan dari
+          spasi, strip, atau tanda plus. Cukup ketik nomor apa adanya, tanpa perlu menyalin
+          ke format tertentu terlebih dahulu.
+        </p>
+
+        <h2>Batasan Cek Nomor: Bukan Pelacak GPS</h2>
+        <p>
+          Penting untuk jujur soal batasannya: cek nomor <strong>bukan GPS tracker</strong>.
+          Wilayah yang tampil adalah perkiraan area registrasi kartu SIM, bukan posisi
+          pemilik saat ini. Seseorang yang registrasinya di Bandung bisa saja sedang berada
+          di Surabaya, dan hasilnya tetap menunjukkan Bandung.
+        </p>
+        <p>
+          Layanan ini juga tidak menampilkan nama pemilik, alamat, riwayat panggilan, atau
+          isi pesan. Untuk topik di luar cakupan cek nomor — seperti HP hilang, IMEI,
+          atau akun WhatsApp — lihat
+          <a href="/#faq">jawaban lengkapnya di FAQ beranda</a>.
+        </p>
+
+        <h2>Topik Terkait</h2>
+        <p>
+          Beberapa pertanyaan yang sering muncul sebenarnya memiliki pembahasan tersendiri:
+          cara <a href="/cek-posisi">cek posisi nomor</a>,
+          <a href="/melacak-lokasi-nomor">cara melacak nomor langkah demi langkah</a>,
+          langkah saat <a href="/#faq"> HP hilang</a>, maupun pelacakan lewat
+          <a href="/#faq">IMEI dan WhatsApp</a>. Semua rangkuman jawaban tersebut tersedia
+          di bagian FAQ beranda.
+        </p>
+        <p>
+          Untuk pembahasan lebih lanjut seputar HLR dan keamanan nomor, Anda bisa membaca
+          <a href="/blog"> artikel di blog AlatLacak</a>, atau kembali ke
+          <a href="/"> halaman utama</a> untuk langsung mencoba fitur
+          <a href="/#hlr-tracker">alat cek nomor</a>.
+        </p>
+      </article>
+    </Section>
+
+    <Section>
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-3xl xs:text-4xl font-bold tracking-tight text-center">
+          Pertanyaan Seputar Cek Nomor HP
+        </h2>
+        <div class="mt-10 flex flex-col gap-3">
+          {
+            faqItems.map(({ question, answer }) => (
+              <details class="group rounded-xl border border-border bg-background p-5 open:bg-accent/40">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-base font-semibold sm:text-lg">{question}</h3>
+                  <svg
+                    class="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <p class="mt-3 text-sm text-muted-foreground sm:text-base">{answer}</p>
+              </details>
+            ))
+          }
+        </div>
+
+        <p class="mt-10 text-center text-sm text-muted-foreground">
+          Ingin tahu lebih lanjut tentang layanan ini? Baca
+          <a href="/about" class="underline underline-offset-2">tentang AlatLacak</a> atau
+          <a href="/contact" class="underline underline-offset-2">hubungi tim kami</a>.
+        </p>
+      </div>
+    </Section>
+  </main>
+  <CTABanner client:load />
+  <Footer />
+  <WhatsAppButton client:load />
+</Layout>

@@ -1,0 +1,248 @@
+---
+import CTABanner from "@/components/cta-banner";
+import Footer from "@/components/Footer.astro";
+import HLRLookup from "@/components/hlr-lookup";
+import Navbar from "@/components/navbar/navbar";
+import Section from "@/components/Section.astro";
+import WhatsAppButton from "@/components/whatsapp-button";
+import Layout from "@/layouts/Layout.astro";
+
+const title = "Lacak Lokasi Nomor HLR: Apa Itu HLR dan Hasilnya";
+const description =
+  "Lacak lokasi nomor HLR tidak menampilkan posisi GPS. Pahami cara kerja HLR, kode MCC/MNC, dan arti status aktif, roaming, atau porting.";
+
+const faqItems = [
+  {
+    question: "Apa kepanjangan HLR?",
+    answer:
+      'HLR adalah singkatan dari Home Location Register, yaitu basis data milik operator seluler yang mencatat data pelanggan seperti nomor, kartu SIM terdaftar, dan layanan yang aktif. Kata "location" di dalamnya merujuk pada jaringan asal nomor, bukan lokasi fisik pemilik.',
+  },
+  {
+    question: "Apa itu MCC dan MNC?",
+    answer:
+      "MCC (Mobile Country Code) adalah kode tiga digit yang menunjukkan negara jaringan, sedangkan MNC (Mobile Network Code) menunjukkan operator di negara tersebut. Pasangan keduanya membantu mengetahui nomor sedang tersambung ke jaringan negara dan operator mana.",
+  },
+  {
+    question: "Apa artinya nomor roaming?",
+    answer:
+      "Nomor roaming adalah nomor yang sedang tersambung ke jaringan di luar jaringan asalnya, biasanya karena pemiliknya berada di luar negeri. Status ini menunjukkan jaringan yang dipakai, bukan titik atau kota tempat pemilik berada.",
+  },
+  {
+    question: "Apakah nomor yang pindah operator tetap bisa dicek?",
+    answer:
+      "Nomor yang sudah dipindahkan ke operator lain bisa membuat operator berdasarkan awalan nomor berbeda dengan operator yang sebenarnya melayani nomor itu. Ketersediaan layanan pindah operator tanpa ganti nomor di Indonesia sebaiknya ditanyakan langsung ke operator Anda.",
+  },
+  {
+    question: "Apa beda HLR dan GPS?",
+    answer:
+      "HLR adalah catatan administrasi di sisi operator tentang status dan jaringan sebuah nomor, tanpa koordinat. GPS dihitung oleh chip di dalam perangkat dari sinyal satelit dan menghasilkan koordinat, yang hanya bisa diakses pihak yang berwenang atas perangkat atau akunnya.",
+  },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath="/lacak-lokasi-nomor-hlr"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <Navbar client:load />
+  <main id="main" class="pt-16 xs:pt-20 sm:pt-24">
+    <Section>
+      <div class="mx-auto max-w-3xl text-center">
+        <h1 class="text-4xl xs:text-5xl sm:text-6xl font-bold tracking-tight">
+          Memahami HLR: Yang Bisa dan Tidak Bisa Dilihat dari Nomor HP
+        </h1>
+        <p class="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
+          Lacak lokasi nomor HLR sering dikira bisa menunjukkan posisi pemilik nomor di
+          peta. Kenyataannya, HLR lookup hanya memeriksa catatan nomor di jaringan
+          seluler: apakah nomor aktif, dari operator mana, dan informasi jaringannya.
+          Posisi GPS tidak termasuk di dalamnya, dan halaman ini menjelaskan alasannya.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-10 w-full max-w-(--breakpoint-lg)">
+        <HLRLookup client:load />
+      </div>
+    </Section>
+
+    <Section background="muted">
+      <article
+        class="prose prose-lg max-w-3xl mx-auto dark:prose-invert [&_a]:text-blue-600 [&_a]:dark:text-blue-400 [&_a]:underline [&_a]:decoration-blue-600/30 [&_a]:dark:decoration-blue-400/30 [&_a]:underline-offset-2 [&_a]:hover:text-blue-700 [&_a]:dark:hover:text-blue-300 [&_a]:hover:decoration-blue-600/60 [&_a]:dark:hover:decoration-blue-400/60 [&_a]:transition-all [&_a]:duration-200"
+      >
+        <h2>Apa Itu HLR dan Mengapa Namanya Menyesatkan</h2>
+        <p>
+          HLR adalah singkatan dari Home Location Register, basis data operator seluler
+          yang mencatat data pelanggan: nomor, kartu SIM yang terdaftar, layanan yang
+          menyala, dan bagian jaringan tempat nomor itu terhubung. Kata "location" dalam
+          namanya membuat banyak orang mengira HLR bisa menunjuk titik di peta. Padahal
+          maksudnya adalah "jaringan asal" nomor tersebut, bukan jalan atau gedung tempat
+          pemiliknya berada.
+          <!-- TODO-VERIFIKASI: pernyataan bahwa jaringan generasi baru memakai komponen lain pengganti HLR — konfirmasi redaksi teknisnya. -->
+          Pada jaringan generasi baru, tugas ini dipegang komponen lain, tetapi istilah
+          HLR lookup tetap dipakai luas untuk pengecekan semacam ini.
+        </p>
+
+        <h2>Cara Kerja HLR Lookup secara Sederhana</h2>
+        <p>
+          Bayangkan operator sebagai buku induk raksasa. Saat sebuah nomor dimasukkan,
+          sistem menanyakan ke jaringan: apakah nomor ini terdaftar, dan apakah sedang
+          bisa dijangkau? Jawabannya berupa kode teknis yang kemudian diterjemahkan
+          menjadi tampilan yang mudah dibaca.
+        </p>
+        <p>Urutannya kira-kira begini:</p>
+        <ol>
+          <li>
+            Nomor diseragamkan ke format internasional, misalnya 0812... menjadi
+            +62812...
+          </li>
+          <li>Awalan nomor memberi petunjuk operator asal.</li>
+          <li>Data jaringan menunjukkan status nomor pada saat pengecekan.</li>
+          <li>Hasil ditampilkan sebagai status, operator, dan informasi jaringan.</li>
+        </ol>
+        <p>
+          Karena hanya potret sesaat, hasilnya bisa berubah beberapa menit kemudian,
+          misalnya ketika HP yang tadinya mati baru dinyalakan.
+        </p>
+
+        <h2>Membaca Kode MCC dan MNC</h2>
+        <p>
+          MCC (Mobile Country Code) adalah tiga digit kode negara jaringan;
+          <!-- TODO-VERIFIKASI: kode MCC 510 untuk Indonesia — konfirmasi ke sumber resmi (mis. daftar ITU) sebelum tayang. -->
+          Indonesia memakai 510. MNC (Mobile Network Code) adalah kode operator di
+          negara itu, biasanya dua digit. Digabung, tampilannya seperti 510-10, dengan
+          angka MNC berbeda untuk tiap operator.
+        </p>
+        <p>
+          Kode ini berguna untuk satu hal praktis. Jika nomor berawalan +62 tetapi
+          MCC-nya bukan 510, nomor tersebut kemungkinan sedang tersambung ke jaringan
+          negara lain. Daftar pasangan MCC-MNC dikelola badan standar dan bisa berubah,
+          jadi jangan menghafal angka dari artikel mana pun, termasuk yang ini.
+        </p>
+
+        <h2>Arti Status Aktif, Tidak Aktif, Roaming, dan Porting</h2>
+        <ul>
+          <li>
+            <strong>Aktif</strong>: nomor terdaftar dan terjangkau jaringan saat dicek.
+          </li>
+          <li>
+            <strong>Tidak aktif</strong>: nomor tidak terjangkau. Penyebabnya banyak,
+            mulai dari HP mati, berada di area tanpa sinyal, masa aktif kartu habis,
+            sampai nomor tidak lagi dipakai. Dari satu hasil saja, penyebab pastinya
+            tidak bisa dibedakan.
+          </li>
+          <li>
+            <strong>Roaming</strong>: nomor tersambung ke jaringan di luar jaringan
+            asalnya, biasanya saat pemilik berada di luar negeri.
+          </li>
+          <li>
+            <strong>Porting</strong>: nomor dipindahkan ke operator lain tanpa ganti
+            nomor, sehingga operator yang melayani sekarang bisa berbeda dari yang
+            tersirat lewat awalan nomor.
+            <!-- TODO-VERIFIKASI: ketersediaan layanan pindah operator dengan nomor tetap di Indonesia — konfirmasi ke sumber resmi operator/regulator. -->
+            Ketersediaan layanan ini di Indonesia sebaiknya ditanyakan langsung ke
+            operator.
+          </li>
+        </ul>
+        <!-- TODO-VERIFIKASI: kolom hasil yang benar-benar ditampilkan alat (penanda roaming/porting dan kode MCC-MNC) — konfirmasi dengan pengembang alat. -->
+        <p>
+          Rincian yang muncul pada hasil bisa berbeda-beda, tergantung data yang
+          tersedia untuk nomor tersebut.
+        </p>
+
+        <h2>Contoh Hasil Pengecekan</h2>
+        <p>
+          Tiga contoh berikut fiktif dan hanya untuk ilustrasi:
+        </p>
+        <ul>
+          <li>
+            <strong>0812-XXXX-XXXX, aktif, operator A, kode 510-xx.</strong> Nomor
+            terdaftar dan terjangkau. Hasil ini cukup untuk memastikan nomor masih
+            dipakai sebelum Anda menelepon.
+          </li>
+          <li>
+            <strong>0857-XXXX-XXXX, tidak aktif.</strong> Bisa jadi HP-nya hanya mati
+            sementara. Cek lagi beberapa jam kemudian sebelum menyimpulkan nomor itu
+            sudah tidak terpakai.
+          </li>
+          <li>
+            <strong>+62 8xx-XXXX-XXXX, aktif dengan MCC bukan 510.</strong> Nomor
+            kemungkinan sedang roaming di luar negeri. Yang terlihat hanya jaringannya;
+            kota atau tempat pemilik berada tidak diketahui.
+          </li>
+        </ul>
+        <p>
+          Perhatikan bahwa ketiga contoh itu berhenti pada status dan jaringan. Tidak
+          ada koordinat, alamat, maupun nama pemilik.
+        </p>
+
+        <h2>Alasan Hasil HLR Bukan Lokasi GPS</h2>
+        <p>
+          GPS menghitung koordinat dari sinyal satelit oleh chip di dalam perangkat,
+          dan datanya hanya bisa diakses pihak yang berwenang atas perangkat atau akun
+          itu. HLR hanyalah catatan administrasi di operator, tanpa koordinat.
+          <!-- TODO-VERIFIKASI: penentuan posisi lewat menara seluler umumnya hanya lewat prosedur resmi — konfirmasi. -->
+          Penentuan posisi lewat menara seluler pun umumnya menjadi urusan operator dan
+          aparat melalui prosedur resmi, bukan sesuatu yang tersedia bagi pengunjung
+          situs.
+        </p>
+        <p>
+          Karena itu, situs yang menjanjikan lokasi tepat hanya dari nomor patut
+          dicurigai. Jika tujuan Anda menemukan ponsel sendiri yang hilang, mulailah
+          dari <a href="/#faq">langkah saat HP hilang</a>. Untuk membandingkan
+          cara-cara yang ada, baca ulasan tentang
+          <a href="/#faq">pelacak nomor</a>. Kalau Anda sekadar ingin memeriksa status
+          sebuah nomor,
+          <a href="/lacak-nomor">cek operator dan status nomor HP</a> sudah cukup, dan
+          untuk <a href="/#faq">nomor asing yang menghubungi Anda</a> tersedia panduan
+          tersendiri.
+        </p>
+      </article>
+    </Section>
+
+    <Section>
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-3xl xs:text-4xl font-bold tracking-tight text-center">
+          Pertanyaan Seputar HLR dan Nomor HP
+        </h2>
+        <div class="mt-10 flex flex-col gap-3">
+          {
+            faqItems.map(({ question, answer }) => (
+              <details class="group rounded-xl border border-border bg-background p-5 open:bg-accent/40">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-base font-semibold sm:text-lg">{question}</h3>
+                  <svg
+                    class="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <p class="mt-3 text-sm text-muted-foreground sm:text-base">{answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </Section>
+  </main>
+  <CTABanner client:load />
+  <Footer />
+  <WhatsAppButton client:load />
+</Layout>

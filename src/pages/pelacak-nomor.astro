@@ -1,0 +1,249 @@
+---
+import CTABanner from "@/components/cta-banner";
+import Footer from "@/components/Footer.astro";
+import HLRLookup from "@/components/hlr-lookup";
+import Navbar from "@/components/navbar/navbar";
+import Section from "@/components/Section.astro";
+import WhatsAppButton from "@/components/whatsapp-button";
+import Layout from "@/layouts/Layout.astro";
+
+const title = "Pelacak Nomor: Beda HLR, GPS, dan Aplikasi Lokasi";
+const description =
+  "Pelacak nomor ada beberapa jenis. Bandingkan HLR lookup, GPS perangkat, aplikasi lokasi keluarga, dan Find My, plus aturan izin pemilik.";
+
+const faqItems = [
+  {
+    question: "Apakah pelacak nomor online benar-benar bisa melacak lokasi?",
+    answer:
+      "Itu tergantung jenisnya. Alat berbasis HLR lookup hanya menunjukkan status nomor, operator, dan informasi jaringan, bukan posisi. Posisi baru bisa dilihat lewat GPS di perangkat, layanan bawaan seperti Find My, atau aplikasi lokasi yang sudah disetujui pemilik perangkat. Situs yang menjanjikan lokasi tepat hanya dari nomor sebaiknya dihindari.",
+  },
+  {
+    question: "Apakah melacak nomor perlu izin pemilik?",
+    answer:
+      "Untuk melihat posisi sebuah perangkat, izin pemilik sebaiknya dianggap wajib. Memantau lokasi orang dewasa tanpa sepengetahuannya berpotensi melanggar privasi dan bisa bermasalah secara hukum. Untuk kepastian hukum, tanyakan kepada ahli hukum. Pengecekan status nomor lewat HLR berbeda, karena tidak menampilkan lokasi.",
+  },
+  {
+    question: "Apakah aplikasi pelacak aman dipakai?",
+    answer:
+      "Keamanannya bergantung pada aplikasinya. Periksa siapa pengembangnya, izin apa yang diminta, isi kebijakan privasi, dan ulasan pengguna. Waspadai aplikasi yang meminta disembunyikan dari layar HP orang lain, karena itu ciri aplikasi pengintai. Pasang hanya di perangkat milik sendiri atau dengan persetujuan terbuka pemiliknya.",
+  },
+  {
+    question: "Apakah pelacak nomor cocok untuk memantau keluarga?",
+    answer:
+      "Bisa, selama dilakukan secara terbuka. Aplikasi lokasi keluarga atau fitur berbagi lokasi bawaan ponsel cocok karena setiap anggota menyetujui dan tahu lokasinya dibagikan. Bicarakan dulu aturan mainnya, misalnya kapan lokasi dibagikan dan siapa yang boleh melihat.",
+  },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+---
+
+<Layout title={title} description={description} canonicalPath="/pelacak-nomor">
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <Navbar client:load />
+  <main id="main" class="pt-16 xs:pt-20 sm:pt-24">
+    <Section>
+      <div class="mx-auto max-w-3xl text-center">
+        <h1 class="text-4xl xs:text-5xl sm:text-6xl font-bold tracking-tight">
+          Jenis Pelacak Nomor HP dan Mana yang Cocok untuk Kebutuhan Anda
+        </h1>
+        <p class="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
+          Pelacak nomor bukan satu alat, melainkan beberapa cara berbeda dengan hasil dan
+          aturan izin yang berbeda pula. Ada yang hanya memeriksa status nomor, ada yang
+          menampilkan posisi perangkat. Pahami dulu perbedaannya supaya Anda tidak salah
+          memilih atau tertipu situs yang menjanjikan hal yang mustahil.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-10 w-full max-w-(--breakpoint-lg)">
+        <HLRLookup client:load />
+      </div>
+    </Section>
+
+    <Section background="muted">
+      <article
+        class="prose prose-lg max-w-3xl mx-auto dark:prose-invert [&_a]:text-blue-600 [&_a]:dark:text-blue-400 [&_a]:underline [&_a]:decoration-blue-600/30 [&_a]:dark:decoration-blue-400/30 [&_a]:underline-offset-2 [&_a]:hover:text-blue-700 [&_a]:dark:hover:text-blue-300 [&_a]:hover:decoration-blue-600/60 [&_a]:dark:hover:decoration-blue-400/60 [&_a]:transition-all [&_a]:duration-200"
+      >
+        <h2>Mengapa "Pelacak Nomor" Sering Menimbulkan Salah Paham</h2>
+        <p>
+          Orang mengetik "pelacak nomor" dengan maksud yang berbeda-beda. Ada yang ingin
+          tahu operator sebuah nomor asing, ada yang mencari anaknya yang belum pulang,
+          ada pula yang baru kehilangan ponsel. Satu istilah menampung tiga kebutuhan,
+          dan jawaban untuk masing-masing tidak sama.
+        </p>
+        <p>
+          Situs yang mengaku bisa menunjukkan posisi siapa pun hanya dari deretan angka
+          melampaui apa yang mampu dilakukan teknologinya. Data lokasi sebuah perangkat
+          hanya tersedia lewat perangkat itu sendiri dan akun yang berwenang atasnya.
+        </p>
+
+        <h2>Empat Jenis Pelacak dalam Satu Tabel</h2>
+        <div class="overflow-x-auto not-prose">
+          <table class="w-full border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-border text-left">
+                <th class="py-3 pr-4 font-semibold">Jenis</th>
+                <th class="py-3 pr-4 font-semibold">Yang dihasilkan</th>
+                <th class="py-3 pr-4 font-semibold">Izin pemilik</th>
+                <th class="py-3 font-semibold">Cocok untuk</th>
+              </tr>
+            </thead>
+            <tbody class="text-muted-foreground">
+              <tr class="border-b border-border align-top">
+                <td class="py-3 pr-4 font-medium text-foreground">HLR lookup</td>
+                <td class="py-3 pr-4">Status nomor, operator, informasi jaringan</td>
+                <td class="py-3 pr-4">
+                  Tidak perlu akses ke HP, tetapi tidak ada data lokasi
+                </td>
+                <td class="py-3">Memeriksa nomor asing atau kontak lama</td>
+              </tr>
+              <tr class="border-b border-border align-top">
+                <td class="py-3 pr-4 font-medium text-foreground">GPS di perangkat</td>
+                <td class="py-3 pr-4">Koordinat perangkat</td>
+                <td class="py-3 pr-4">Perlu akses ke perangkat atau akunnya</td>
+                <td class="py-3">Menemukan perangkat yang Anda miliki</td>
+              </tr>
+              <tr class="border-b border-border align-top">
+                <td class="py-3 pr-4 font-medium text-foreground">
+                  Aplikasi lokasi keluarga
+                </td>
+                <td class="py-3 pr-4">Posisi anggota yang sudah bergabung</td>
+                <td class="py-3 pr-4">Perlu: tiap anggota memasang dan menyetujui</td>
+                <td class="py-3">Keluarga yang sepakat saling berbagi posisi</td>
+              </tr>
+              <tr class="align-top">
+                <td class="py-3 pr-4 font-medium text-foreground">
+                  Layanan bawaan (Find My Device, Find My)
+                </td>
+                <td class="py-3 pr-4">
+                  Posisi perangkat sendiri lewat akun
+                </td>
+                <td class="py-3 pr-4">Login dengan akun milik sendiri</td>
+                <td class="py-3">Ponsel atau tablet milik sendiri yang hilang</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Kolom terakhir adalah pembeda paling mudah: jika tujuan Anda tidak ada di sana,
+          kemungkinan besar alat itu memang tidak dirancang untuk keperluan Anda.
+        </p>
+
+        <h2>HLR Lookup: Cocok untuk Memeriksa Status Nomor</h2>
+        <p>
+          HLR lookup berguna ketika Anda menerima nomor asing dan ingin tahu operatornya
+          serta apakah nomor itu masih aktif sebelum menelepon balik. Karena tidak
+          membutuhkan akses ke HP yang dicek, hasilnya terbatas pada status, operator,
+          dan informasi jaringan. Tidak ada peta dan tidak ada alamat.
+        </p>
+        <p>
+          Batasan ini bukan kekurangan, melainkan sifat dasarnya: yang dibaca adalah
+          catatan operator, bukan posisi perangkat. Penjelasan teknisnya ada di artikel
+          tentang
+          <a href="/lacak-lokasi-nomor-hlr">cara kerja HLR lookup</a>.
+        </p>
+
+        <h2>GPS Perangkat dan Layanan Bawaan seperti Find My</h2>
+        <p>
+          <!-- TODO-VERIFIKASI: nama dan syarat layanan Find My Device (Google) dan Find My (Apple), termasuk kebutuhan internet dan lokasi aktif — cocokkan dengan dokumentasi resmi. -->
+          Ponsel modern punya chip GPS, dan pabrikan menyediakan layanan untuk
+          memakainya: Find My Device di Android dan Find My di perangkat Apple. Syaratnya,
+          Anda harus bisa masuk ke akun yang terhubung dengan perangkat itu, dan umumnya
+          ponsel perlu terhubung internet dengan layanan lokasi menyala. Fitur dan
+          syarat bisa berbeda antarmodel, jadi periksa dokumentasi resmi
+          pabrikannya.
+        </p>
+        <p>
+          Contoh: ponsel tertinggal di taksi. Dari laptop, Anda masuk ke akun yang
+          sama, melihat posisi terakhir yang tercatat, membunyikan ponsel, atau
+          menguncinya dari jauh. Urutan lengkapnya ada di panduan
+          <a href="/lacak-hp-hilang">langkah darurat jika ponsel hilang</a>.
+        </p>
+
+        <h2>Aplikasi Lokasi Keluarga: Berbagi Posisi dengan Persetujuan</h2>
+        <p>
+          Aplikasi jenis ini bekerja dengan cara sederhana: tiap anggota memasang
+          aplikasi, bergabung ke satu grup, dan menyetujui lokasinya dibagikan. Siapa
+          pun bisa menghentikan berbagi sesuai pengaturan aplikasi. Contoh pemakaian
+          yang wajar: orang tua dan anak SMA sepakat berbagi lokasi pada jam pulang les.
+        </p>
+        <p>
+          Sebelum memasang, periksa pengembangnya, izin yang diminta, dan kebijakan
+          privasinya. Hati-hati dengan aplikasi yang menawarkan "mode tersembunyi"
+          supaya tidak ketahuan pemilik HP. Aplikasi seperti itu menyerupai alat
+          pengintai, bukan alat berbagi lokasi.
+          <!-- TODO-VERIFIKASI: apakah fitur berbagi lokasi bawaan tertentu (mis. di aplikasi peta atau pesan) perlu disebut namanya — verifikasi sebelum menulis nama fitur. -->
+        </p>
+
+        <h2>Izin Pemilik: Garis yang Tidak Boleh Dilewati</h2>
+        <p>
+          <!-- TODO-VERIFIKASI: pernyataan hukum tentang memantau lokasi tanpa izin — tentukan apakah perlu merujuk aturan perlindungan data pribadi dan verifikasi rujukannya. -->
+          Memasang pelacak di HP orang dewasa tanpa sepengetahuannya berpotensi
+          melanggar privasi dan dapat bermasalah secara hukum. Untuk kepastian hukum,
+          tanyakan kepada ahli hukum. Pegangan praktisnya: jika pemilik tidak tahu dan
+          tidak setuju, jangan lakukan.
+        </p>
+        <p>Pilih berdasarkan situasi:</p>
+        <ul>
+          <li>
+            Nomor asing menghubungi Anda:
+            <a href="/lacak-nomor">cek status nomor lewat HLR</a>, lalu baca panduan
+            <a href="/lacak-wa-nomor">mengecek nomor asing di WhatsApp</a> jika
+            kontaknya datang lewat pesan.
+          </li>
+          <li>Ponsel milik sendiri hilang: pakai layanan bawaan.</li>
+          <li>
+            Ingin tahu posisi anggota keluarga: pakai aplikasi lokasi dengan persetujuan
+            semua pihak.
+          </li>
+          <li>
+            Seseorang dilaporkan hilang atau dalam bahaya: hubungi pihak berwenang,
+            jangan mencari sendiri lewat situs pelacak.
+          </li>
+        </ul>
+      </article>
+    </Section>
+
+    <Section>
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-3xl xs:text-4xl font-bold tracking-tight text-center">
+          Pertanyaan Seputar Pelacak Nomor
+        </h2>
+        <div class="mt-10 flex flex-col gap-3">
+          {
+            faqItems.map(({ question, answer }) => (
+              <details class="group rounded-xl border border-border bg-background p-5 open:bg-accent/40">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-base font-semibold sm:text-lg">{question}</h3>
+                  <svg
+                    class="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <p class="mt-3 text-sm text-muted-foreground sm:text-base">{answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </Section>
+  </main>
+  <CTABanner client:load />
+  <Footer />
+  <WhatsAppButton client:load />
+</Layout>

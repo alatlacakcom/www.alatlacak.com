@@ -13,6 +13,9 @@ const staticPages: {
 }[] = [
   { path: "", sourceId: "index", changefreq: "weekly", priority: "1.0" },
   { path: "/blog", changefreq: "daily", priority: "0.8" },
+  { path: "/lacak-nomor", changefreq: "monthly", priority: "0.9" },
+  { path: "/lacak-lokasi-nomor-hlr", changefreq: "monthly", priority: "0.9" },
+  { path: "/pelacak-nomor", changefreq: "monthly", priority: "0.9" },
   { path: "/about", sourceId: "about", changefreq: "monthly", priority: "0.5" },
   { path: "/contact", sourceId: "contact", changefreq: "monthly", priority: "0.5" },
   { path: "/privacy-policy", sourceId: "privacy-policy", changefreq: "yearly", priority: "0.3" },
