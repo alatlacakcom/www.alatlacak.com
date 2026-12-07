@@ -22,6 +22,7 @@ import {
   hlrOperatorName,
   hlrPlaceName,
   isHlrNotFound,
+  normalizeSimCard,
   validatePhoneNumber,
   type GeoResponse,
   type GeoResult,
@@ -162,6 +163,62 @@ export default function HLRLookup() {
     const id = window.setTimeout(() => setCooldown((value) => value - 1), 1000);
     return () => window.clearTimeout(id);
   }, [cooldown]);
+
+  // WebMCP: expose the lookup as a tool for AI agents (Chrome, experimental).
+  // No-op di browser yang belum mendukung navigator.modelContext.
+  useEffect(() => {
+    const modelContext = (
+      navigator as Navigator & {
+        modelContext?: {
+          registerTool?: (tool: {
+            name: string;
+            description: string;
+            inputSchema: Record<string, unknown>;
+            execute: (args: { phone?: string }) => Promise<unknown>;
+          }) => void;
+        };
+      }
+    ).modelContext;
+    if (!modelContext?.registerTool) return;
+
+    modelContext.registerTool({
+      name: "cek_posisi_nomor_hp",
+      description:
+        "Cek operator seluler, status aktif, dan perkiraan wilayah registrasi nomor HP Indonesia berdasarkan data HLR. Bukan pelacakan lokasi real-time.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          phone: {
+            type: "string",
+            description: "Nomor HP format 08xx, 62xx, atau +62xx",
+          },
+        },
+        required: ["phone"],
+      },
+      execute: async ({ phone }) => {
+        const res = await fetch(`/api/hlr?phone=${encodeURIComponent(String(phone ?? ""))}`, {
+          headers: { Accept: "application/json" },
+        });
+        const payload = (await res.json().catch(() => null)) as HlrResponse | null;
+        if (!payload?.success || !payload.data) {
+          const message =
+            payload && !payload.success ? payload.error?.message : undefined;
+          return { error: message ?? "Nomor tidak ditemukan" };
+        }
+        const d = payload.data;
+        return {
+          phone: d.phone,
+          operator: hlrOperatorName(d),
+          number_status: d.number_status,
+          location: hlrPlaceName(d.location, d.country) ?? d.location,
+          province: d.province,
+          country: d.country,
+          sim_card: normalizeSimCard(d.sim_card),
+          source: d.source,
+        };
+      },
+    });
+  }, []);
 
   const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     setPhoneNumber(e.target.value);
