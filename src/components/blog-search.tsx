@@ -86,11 +86,11 @@ function BlogCard({ post }: { post: Post }) {
           </span>
         </div>
 
-        <h3 className="mt-4 text-xl leading-snug font-semibold tracking-tight sm:text-2xl">
+        <h2 className="mt-4 text-xl leading-snug font-semibold tracking-tight sm:text-2xl">
           <span className="decoration-primary/60 underline-offset-4 transition-colors group-hover:text-primary group-hover:underline">
             {post.title}
           </span>
-        </h3>
+        </h2>
 
         <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
           {post.excerpt}
@@ -201,7 +201,7 @@ export default function BlogSearch({ posts, tags }: BlogSearchProps) {
         </div>
       ) : (
         <div className="rounded-2xl border border-dashed px-6 py-16 text-center">
-          <h3 className="text-lg font-semibold">Tidak ada artikel yang cocok</h3>
+          <h2 className="text-lg font-semibold">Tidak ada artikel yang cocok</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Coba kata kunci lain atau pilih tag yang berbeda.
           </p>
