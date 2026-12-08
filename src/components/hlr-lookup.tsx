@@ -14,6 +14,8 @@ import {
 import AITextLoading from "@/components/ai-text-loading";
 import Link from "@/shims/next-link";
 import { liveProgramPages } from "@/lib/seo-pages";
+import { config } from "@/lib/config";
+import { WhatsAppIcon } from "@/components/whatsapp-button";
 import HlrMap from "@/components/hlr-map";
 import HlrContactTable from "@/components/hlr-contact-table";
 import HlrResultTable from "@/components/hlr-result-table";
@@ -100,14 +102,16 @@ function tooltipLines(data: HlrData): string[] {
 
 function LocationSection({ data, geo }: { data: HlrData; geo: GeoResult | null }) {
   const mark = hlrMapMark(data);
-  const coords = hasCoordinates(data)
-    ? {
-        latitude: data.latitude,
-        longitude: data.longitude,
-        estimated: Boolean(data.coords_estimated),
-      }
-    : geo
-      ? { latitude: geo.latitude, longitude: geo.longitude, estimated: true }
+  // Utamakan koordinat geo (geocoding nama kota yang tampil) supaya peta
+  // selalu cocok dengan label lokasi; koordinat HLR hanya fallback.
+  const coords = geo
+    ? { latitude: geo.latitude, longitude: geo.longitude, estimated: true }
+    : hasCoordinates(data)
+      ? {
+          latitude: data.latitude,
+          longitude: data.longitude,
+          estimated: Boolean(data.coords_estimated),
+        }
       : null;
 
   if (coords) {
@@ -141,6 +145,20 @@ function LocationSection({ data, geo }: { data: HlrData; geo: GeoResult | null }
         Koordinat tidak tersedia untuk hasil ini, jadi marker peta tidak ditampilkan.
       </p>
     </div>
+  );
+}
+
+function WaHelpLink() {
+  return (
+    <a
+      href={config.whatsapp.link("Halo, saya butuh bantuan cek nomor di AlatLacak.com")}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-500/20"
+    >
+      <WhatsAppIcon className="h-3.5 w-3.5" />
+      Hubungi kami via WhatsApp
+    </a>
   );
 }
 
@@ -276,7 +294,9 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
         const place =
           hlrPlaceName(result.location, result.country) ??
           hlrPlaceName(result.hlr, result.country);
-        if ((!hasCoordinates(result) || !result.province?.trim()) && place) {
+        // Selalu geocode nama kota yang tampil: koordinat mentah HLR bisa
+        // saja tidak cocok dengan label lokasi (kasus Medan -> Sumedang).
+        if (place) {
           fetch(`/api/geo?q=${encodeURIComponent(place)}`, {
             signal: controller.signal,
             headers: { Accept: "application/json" },
@@ -426,7 +446,10 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
             className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400"
             aria-hidden="true"
           />
-          <p className="text-sm text-red-700 dark:text-red-300">{error}</p>
+          <div>
+            <p className="text-sm text-red-700 dark:text-red-300">{error}</p>
+            <WaHelpLink />
+          </div>
         </div>
       )}
 
@@ -457,7 +480,10 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
                     className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400"
                     aria-hidden="true"
                   />
-                  <p className="text-sm text-red-700 dark:text-red-300">{lookupError}</p>
+                  <div>
+                    <p className="text-sm text-red-700 dark:text-red-300">{lookupError}</p>
+                    <WaHelpLink />
+                  </div>
                 </div>
               )}
 
@@ -467,7 +493,10 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
                     className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground"
                     aria-hidden="true"
                   />
-                  <p className="text-sm text-foreground">Nomor tidak ditemukan di sumber.</p>
+                  <div>
+                    <p className="text-sm text-foreground">Nomor tidak ditemukan di sumber.</p>
+                    <WaHelpLink />
+                  </div>
                 </div>
               )}
 
