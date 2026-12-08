@@ -316,6 +316,17 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
   }, [phoneNumber]);
 
 
+  // Target acak untuk tombol "Cek nomor lain": di homepage semua 10 halaman
+  // tool; di halaman tool, 9 halaman lainnya (homepage tidak termasuk).
+  // Diacak ulang setiap kali ada nomor baru yang dicek.
+  const randomTarget = useMemo(() => {
+    const pool = currentPath
+      ? liveProgramPages.filter((page) => page.href !== currentPath)
+      : liveProgramPages;
+    if (!pool.length) return null;
+    return pool[Math.floor(Math.random() * pool.length)].href;
+  }, [currentPath, submittedNumber]);
+
   const handleSubmit = useCallback(
     (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
@@ -338,16 +349,6 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
   const canSubmit =
     phoneNumber.trim().length > 0 && !isLoading && !formLocked && cooldown === 0;
   const notFound = data !== null && isHlrNotFound(data);
-  // Target acak untuk tombol "Cek nomor lain": di homepage semua 10 halaman
-  // tool; di halaman tool, 9 halaman lainnya (homepage tidak termasuk).
-  // Diacak ulang setiap kali ada nomor baru yang dicek.
-  const randomTarget = useMemo(() => {
-    const pool = currentPath
-      ? liveProgramPages.filter((page) => page.href !== currentPath)
-      : liveProgramPages;
-    if (!pool.length) return null;
-    return pool[Math.floor(Math.random() * pool.length)].href;
-  }, [currentPath, submittedNumber]);
 
   return (
     <div className="w-full text-left">
