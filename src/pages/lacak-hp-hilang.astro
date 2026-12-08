@@ -1,0 +1,217 @@
+---
+import CTABanner from "@/components/cta-banner";
+import Footer from "@/components/Footer.astro";
+import HLRLookup from "@/components/hlr-lookup";
+import Navbar from "@/components/navbar/navbar";
+import Section from "@/components/Section.astro";
+import WhatsAppButton from "@/components/whatsapp-button";
+import Layout from "@/layouts/Layout.astro";
+
+import { programPageMeta } from "@/lib/seo-pages";
+
+const { title, description } = programPageMeta("/lacak-hp-hilang");
+
+const faqItems = [
+  {
+    question: "Apakah HP yang mati masih bisa dilacak?",
+    answer:
+      "Tergantung layanan dan pengaturannya. Find My Device dan Find My umumnya dapat menampilkan posisi terakhir yang tercatat sebelum ponsel mati, tetapi posisi terkini tidak bisa diperbarui sampai ponsel menyala dan terhubung internet lagi. Alat cek nomor tidak menampilkan posisi sama sekali.",
+  },
+  {
+    question: "Bisakah melacak HP hilang tanpa aplikasi apa-apa?",
+    answer:
+      "Bisa jika layanan bawaan perangkat sudah diaktifkan sebelum ponsel hilang, misalnya Find My Device di Android atau Find My di perangkat Apple, lalu Anda masuk dari perangkat lain dengan akun yang sama. Jika belum diaktifkan, pilihan Anda terbatas pada mengamankan akun, memblokir SIM, dan melapor.",
+  },
+  {
+    question: "Bagaimana cara memblokir kartu SIM yang hilang?",
+    answer:
+      "Hubungi operator lewat kanal resminya dan minta pemblokiran kartu. Operator biasanya meminta verifikasi identitas sebagai pemilik nomor. Prosedur dan syaratnya berbeda-beda, jadi tanyakan langsung agar nomor tidak disalahgunakan dan bisa dipulihkan ke kartu baru.",
+  },
+  {
+    question: "Bagaimana memastikan akun saya tetap aman setelah HP hilang?",
+    answer:
+      "Ganti kata sandi email dan akun penting, keluarkan perangkat yang hilang dari daftar perangkat terhubung, aktifkan verifikasi dua langkah, dan pantau aktivitas mencurigakan pada akun finansial. Utamakan email dan akun finansial karena dipakai untuk memulihkan akun lain.",
+  },
+  {
+    question: "Kapan sebaiknya melapor ke polisi?",
+    answer:
+      "Sebaiknya segera setelah Anda yakin ponsel tidak bisa ditemukan sendiri, apalagi jika ada dugaan pencurian atau akun yang disalahgunakan. Surat laporan kehilangan sering diminta untuk pengurusan kartu SIM pengganti atau klaim asuransi. Prosedur dan dokumen yang diminta bisa berbeda antardaerah.",
+  },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+---
+
+<Layout title={title} description={description} canonicalPath="/lacak-hp-hilang">
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <Navbar client:load />
+  <main id="main" class="pt-16 xs:pt-20 sm:pt-24">
+    <Section>
+      <div class="mx-auto max-w-3xl text-center">
+        <h1 class="text-4xl xs:text-5xl sm:text-6xl font-bold tracking-tight">
+          Alat Lacak HP Hilang: Urutan tindakan untuk melihat lokasi
+        </h1>
+        <p class="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
+          Banyak orang mencari alat lacak HP hilang lewat nomor dengan harapan ada alat
+          yang menunjukkan posisi lokasi ponsel dari nomornya saja. Alat cek nomor tidak bisa
+          melakukannya; perannya hanya memeriksa status nomor dan perikiraan lokasi. Masukan nomor dibawah ini.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-10 w-full max-w-2xl">
+        <HLRLookup client:load currentPath="/lacak-hp-hilang" />
+      </div>
+    </Section>
+
+    <Section background="muted">
+      <article
+        class="prose prose-lg max-w-3xl mx-auto dark:prose-invert [&_a]:text-blue-600 [&_a]:dark:text-blue-400 [&_a]:underline [&_a]:decoration-blue-600/30 [&_a]:dark:decoration-blue-400/30 [&_a]:underline-offset-2 [&_a]:hover:text-blue-700 [&_a]:dark:hover:text-blue-300 [&_a]:hover:decoration-blue-600/60 [&_a]:dark:hover:decoration-blue-400/60 [&_a]:transition-all [&_a]:duration-200"
+      >
+        <h2>Apa yang Bisa dan Tidak Bisa Dilakukan Lewat Nomor</h2>
+        <p>
+          Memasukkan nomor HP yang hilang ke alat di atas akan menampilkan status
+          nomor, operator, dan informasi jaringan. Ini dapat membantu mengetahui
+          apakah nomor itu masih aktif di jaringan, tetapi tidak menunjukkan lokasi
+          ponsel, siapa yang memegangnya, atau apa yang sedang dilakukannya. Pelacakan
+          posisi perangkat hanya bisa lewat layanan yang terhubung dengan akun Anda,
+          bukan lewat nomor di situs.
+        </p>
+        <p>
+          Perbedaan antarjenis pelacak dirangkum dalam artikel tentang
+          <a href="/pelacak-nomor"> pelacak nomor</a>. Di halaman ini, fokusnya pada
+          urutan tindakan yang paling berguna saat ponsel baru saja hilang.
+        </p>
+
+        <h2>Menit Pertama: Telepon dan Cari dengan Find My Device atau Find My</h2>
+        <p>
+          Mulailah dari yang paling sederhana: telepon nomor Anda sendiri dari ponsel
+          lain. Ponsel yang jatuh di sela sofa atau tertinggal di mobil sering
+          ditemukan dengan cara ini. Jika tidak diangkat, kirim pesan singkat berisi
+          nama dan nomor alternatif yang bisa dihubungi, siapa tahu ditemukan orang
+          baik.
+        </p>
+        <p>
+          <!-- TODO-VERIFIKASI: kemampuan Find My Device/Find My menampilkan posisi terakhir saat ponsel mati, dan syarat pengaktifannya — cocokkan dengan dokumentasi resmi Google dan Apple. -->
+          Kemudian buka layanan bawaan: Find My Device di Android atau Find My di
+          perangkat Apple, dari ponsel lain atau komputer dengan akun yang sama. Jika
+          layanan itu sudah aktif sebelumnya, Anda bisa melihat posisi yang tercatat,
+          membunyikan ponsel, atau mengaktifkan mode hilang. Jika ponsel sedang mati,
+          yang tampil biasanya posisi terakhir yang tercatat. Fitur dan syaratnya
+          berbeda antarperangkat, jadi periksa dokumentasi resmi pabrikannya.
+        </p>
+
+        <h2>Kunci atau Hapus Data dari Jarak Jauh</h2>
+        <p>
+          Jika ponsel tidak ketemu dalam waktu singkat, kunci dari jarak jauh. Di kedua
+          layanan, Anda bisa menampilkan pesan kontak di layar kunci agar penemu bisa
+          menghubungi Anda. Hapus data jarak jauh sebaiknya dipertimbangkan matang:
+          setelah data dihapus, Anda biasanya tidak bisa lagi melihat posisi ponsel
+          lewat layanan yang sama, sehingga pakai opsi ini jika data di dalamnya lebih
+          penting daripada peluang menemukan ponselnya.
+        </p>
+        <p>
+          Contohnya, ponsel dengan aplikasi perbankan dan foto dokumen yang hilang di
+          tempat ramai. Di situasi itu, mengunci dan menghapus lebih masuk akal daripada
+          terus berharap.
+        </p>
+
+        <h2>Blokir SIM ke Operator</h2>
+        <p>
+          <!-- TODO-VERIFIKASI: prosedur pemblokiran SIM di tiap operator (kanal, dokumen, biaya penggantian kartu) — verifikasi. -->
+          Nomor yang jatuh ke tangan orang lain bisa dipakai menerima kode verifikasi
+          atau menghubungi kerabat Anda atas nama Anda. Hubungi operator lewat kanal
+          resminya, minta kartu diblokir, dan tanyakan cara mengurus kartu pengganti
+          dengan nomor yang sama. Operator biasanya meminta Anda membuktikan diri
+          sebagai pemilik nomor; syarat dan prosedurnya berbeda-beda, jadi tanyakan
+          langsung.
+        </p>
+        <p>
+          Setelah SIM diblokir,
+          <a href="/lacak-nomor">cek status nomor yang hilang</a> untuk memantau
+          apakah nomor itu sudah tidak aktif. Hasil pengecekan hanya status, bukan
+          lokasi.
+        </p>
+
+        <h2>Amankan Akun: Ganti Password dan Keluar dari Perangkat Lama</h2>
+        <p>
+          Ponsel yang hilang tetap bisa membuka akses ke banyak akun jika masih masuk di
+          dalamnya. Urutan yang disarankan:
+        </p>
+        <ol>
+          <li>Email utama, karena dipakai memulihkan akun lain.</li>
+          <li>Akun finansial: perbankan, dompet digital, dan marketplace.</li>
+          <li>
+            Akun media sosial dan aplikasi pesan; panduannya ada di halaman tentang
+            <a href="/lacak-wa-nomor">mengamankan WhatsApp</a>.
+          </li>
+          <!-- TODO-VERIFIKASI: langkah mengeluarkan perangkat dari akun Google, Apple, dan WhatsApp — cocokkan dengan versi terbaru. -->
+          <li>Hapus ponsel yang hilang dari daftar perangkat terhubung di tiap akun.</li>
+          <li>Aktifkan verifikasi dua langkah pada akun yang belum memakainya.</li>
+        </ol>
+        <p>
+          Pantau pula notifikasi transaksi dan peringatan login dari lokasi atau
+          perangkat yang tidak dikenal.
+        </p>
+
+        <h2>Kapan dan Bagaimana Melapor ke Polisi</h2>
+        <p>
+          <!-- TODO-VERIFIKASI: prosedur laporan kehilangan ke kepolisian dan dokumen yang diterbitkan — verifikasi. -->
+          Lapor secepatnya setelah Anda yakin ponsel tidak bisa ditemukan sendiri,
+          apalagi jika ada dugaan pencurian atau akun yang disalahgunakan. Siapkan
+          identitas diri, kronologi singkat, ciri ponsel, nomor yang hilang, dan jika
+          ada kotak ponsel atau bukti pembelian. Surat laporan kehilangan sering
+          dibutuhkan untuk mengurus kartu pengganti atau klaim asuransi, tetapi
+          prosedur dan dokumennya bisa berbeda antardaerah.
+        </p>
+        <p>
+          Kode IMEI akan sangat membantu laporan Anda, dan panduan
+          <a href="/lacak-hp-hilang-imei">melacak lewat IMEI</a> menjelaskan cara
+          menemukan dan menyimpannya.
+        </p>
+      </article>
+    </Section>
+
+    <Section>
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-3xl xs:text-4xl font-bold tracking-tight text-center">
+          Pertanyaan Seputar HP Hilang
+        </h2>
+        <div class="mt-10 flex flex-col gap-3">
+          {
+            faqItems.map(({ question, answer }) => (
+              <details class="group rounded-xl border border-border bg-background p-5 open:bg-accent/40">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-base font-semibold sm:text-lg">{question}</h3>
+                  <svg
+                    class="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <p class="mt-3 text-sm text-muted-foreground sm:text-base">{answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </Section>
+  </main>
+  <CTABanner client:load />
+  <Footer />
+  <WhatsAppButton client:load />
+</Layout>

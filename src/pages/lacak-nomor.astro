@@ -7,9 +7,9 @@ import Section from "@/components/Section.astro";
 import WhatsAppButton from "@/components/whatsapp-button";
 import Layout from "@/layouts/Layout.astro";
 
-const title = "Lacak Nomor HP Online: Cek Operator & Status Nomor";
-const description =
-  "Lacak nomor HP online untuk cek operator seluler, status aktif nomor, dan info jaringan. Masukkan nomor dan dapatkan hasilnya langsung di browser.";
+import { programPageMeta } from "@/lib/seo-pages";
+
+const { title, description } = programPageMeta("/lacak-nomor");
 
 const faqItems = [
   {
@@ -35,7 +35,7 @@ const faqItems = [
   {
     question: "Apakah cek nomor HP aman dan legal di Indonesia?",
     answer:
-      "Mengecek status dan operator sebuah nomor menghasilkan informasi jaringan, bukan identitas pemiliknya. Namun, memakai hasil pengecekan untuk menguntit, mengganggu, atau melacak seseorang tanpa izinnya dapat melanggar hukum dan aturan perlindungan data pribadi di Indonesia. Gunakan layanan ini hanya untuk keperluan yang sah. Untuk persoalan hukum tertentu, konsultasikan dengan penasihat hukum.",
+      "Mengecek status dan operator sebuah nomor menghasilkan informasi jaringan, bukan identitas pemiliknya. Namun, memakai hasil pengecekan untuk menguntit, mengganggu, atau melacak seseorang tanpa izinnya dapat melanggar hukum dan aturan perlindungan data pribadi di Indonesia. Gunakan layanan ini hanya untuk keperluan yang sah.",
   },
 ];
 
@@ -57,17 +57,17 @@ const faqLd = {
     <Section>
       <div class="mx-auto max-w-3xl text-center">
         <h1 class="text-4xl xs:text-5xl sm:text-6xl font-bold tracking-tight">
-          Lacak Nomor HP: Cek Operator dan Status Nomor
+          Lacak Nomor HP: Cek Lokasi dan Status Nomor
         </h1>
         <p class="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
           Ingin tahu nomor ini operator apa dan apakah masih aktif? Masukkan nomor HP di
-          bawah, dan AlatLacak.com akan menampilkan operator seluler, status nomor, serta
+          bawah, dan AlatLacak.com akan menampilkan perkiraan lokasi nomor, operator seluler, status nomor, serta
           info jaringan lainnya dalam hitungan detik.
         </p>
       </div>
 
-      <div class="mx-auto mt-10 w-full max-w-(--breakpoint-lg)">
-        <HLRLookup client:load />
+      <div class="mx-auto mt-10 w-full max-w-2xl">
+        <HLRLookup client:load currentPath="/lacak-nomor" />
       </div>
     </Section>
 
@@ -80,13 +80,13 @@ const faqLd = {
           Ada beberapa situasi di mana memeriksa nomor tidak dikenal sangat membantu. Paling
           umum adalah panggilan masuk dari nomor yang tidak tersimpan — bisa jadi kurir,
           salah sambung, atau penipu. Selain itu, pesan singkat atau WhatsApp yang mengaku
-          dari bank, marketplace, atau instansi tertentu patut diverifikasi sebelum Anda
+          dari bank, marketplace, atau perusahaan tertentu patut diverifikasi sebelum Anda
           menanggapi. Calon pembeli atau pelanggan baru di toko online juga sering dicek
           terlebih dahulu untuk memastikan nomornya valid.
         </p>
         <p>
           Prinsipnya sederhana: jangan langsung percaya klaim penelepon. Seseorang bisa saja
-          mengaku dari Jakarta padahal operatornya berbeda. Dengan cek nomor, Anda mendapat
+          bilang sedang di Jakarta, padahal data jaringannya menunjukkan wilayah lain. Dengan cek nomor, Anda mendapat
           gambaran awal sebelum memutuskan untuk menelepon balik, membalas pesan, atau
           mengabaikannya.
         </p>
@@ -94,15 +94,16 @@ const faqLd = {
         <h2>Apa yang Ditampilkan Saat Cek Nomor?</h2>
         <p>
           AlatLacak.com membaca data HLR (Home Location Register) milik operator seluler.
-          Dari nomor yang Anda masukkan, sistem menampilkan operator (Telkomsel, Indosat,
+          Dari nomor yang Anda masukkan, sistem menampilkan perkiraan lokasi nomor
+          (wilayah registrasi kartu), operator (Telkomsel, Indosat,
           XL, Tri, Smartfren, dan lainnya), status apakah nomor masih aktif di jaringan,
           serta info jaringan pendukung lainnya. Hasil ini muncul dalam hitungan detik
           tanpa perlu instal aplikasi apa pun.
         </p>
         <p>
           Informasi tersebut cukup untuk menjawab pertanyaan paling dasar: nomor ini milik
-          operator apa, masih aktif atau tidak, dan terdaftar dengan data jaringan seperti
-          apa. Untuk keperluan cek nomor HP sehari-hari, data ini sudah memadai.
+          operator apa, masih aktif atau tidak, lokasi atau wilayah mana yang tercatat,
+          dan data jaringan seperti apa. Untuk keperluan cek lokasi nomor HP sehari-hari, data ini sudah memadai.
         </p>
 
         <h2>Arti Status Aktif dan Tidak Aktif</h2>
@@ -132,10 +133,11 @@ const faqLd = {
           ke format tertentu terlebih dahulu.
         </p>
 
-        <h2>Batasan Cek Nomor: Bukan Pelacak GPS</h2>
+        <h2>Batasan Cek Lokasi Nomor: Bukan Pelacak GPS</h2>
         <p>
-          Penting untuk jujur soal batasannya: cek nomor <strong>bukan GPS tracker</strong>.
-          Wilayah yang tampil adalah perkiraan area registrasi kartu SIM, bukan posisi
+          Penting untuk jujur soal batasannya: cek lokasi nomor
+          <strong> bukan GPS tracker</strong>.
+          Lokasi yang tampil hanyalah perkiraan area registrasi kartu SIM, bukan posisi
           pemilik saat ini. Seseorang yang registrasinya di Bandung bisa saja sedang berada
           di Surabaya, dan hasilnya tetap menunjukkan Bandung.
         </p>

@@ -1,0 +1,238 @@
+---
+import CTABanner from "@/components/cta-banner";
+import Footer from "@/components/Footer.astro";
+import HLRLookup from "@/components/hlr-lookup";
+import Navbar from "@/components/navbar/navbar";
+import Section from "@/components/Section.astro";
+import WhatsAppButton from "@/components/whatsapp-button";
+import Layout from "@/layouts/Layout.astro";
+
+import { programPageMeta } from "@/lib/seo-pages";
+
+const { title, description } = programPageMeta("/lacak-wa-nomor");
+
+const faqItems = [
+  {
+    question: "Apakah bisa melihat lokasi seseorang lewat WhatsApp?",
+    answer:
+      "Tidak. WhatsApp hanya menampilkan lokasi jika pemilik akun sendiri yang mengirimkannya lewat fitur berbagi lokasi. Situs, aplikasi, atau tautan yang mengaku bisa melacak lokasi lewat nomor WhatsApp patut dicurigai, karena biasanya hanya meminta data atau memasang aplikasi berbahaya.",
+  },
+  {
+    question: "Mengapa nomor WhatsApp saya tampak tidak aktif?",
+    answer:
+      "Nomor yang dicek mungkin memang belum terdaftar di WhatsApp, sedang tidak punya koneksi internet, atau kartunya tidak aktif. Perlu dibedakan: status aktif pada pengecekan nomor berarti nomor terdaftar di jaringan seluler, bukan bukti bahwa nomor itu punya akun WhatsApp.",
+  },
+  {
+    question: "Bagaimana jika ada yang meminta kode OTP WhatsApp?",
+    answer:
+      "Jangan berikan kepada siapa pun, apa pun alasannya. Kode enam digit itu dipakai untuk mendaftarkan nomor Anda di sebuah perangkat, sehingga siapa pun yang memegangnya bisa masuk ke akun Anda. Alasan seperti \"salah kirim kode\" atau \"tolong bantu verifikasi\" adalah modus yang umum.",
+  },
+  {
+    question: "Apa yang harus dilakukan jika akun WhatsApp dibajak?",
+    answer:
+      "Daftarkan ulang nomor Anda di WhatsApp dengan kode baru agar akun kembali ke perangkat Anda, aktifkan verifikasi dua langkah, lalu beri tahu kontak penting bahwa akun sempat dikuasai orang lain. Jika tidak bisa masuk sama sekali, hubungi pusat bantuan WhatsApp.",
+  },
+  {
+    question: "Apakah foto profil bisa dijadikan bukti identitas pengirim?",
+    answer:
+      "Tidak. Foto profil mudah disalin dari akun lain atau diambil dari internet. Foto artis, logo perusahaan, atau foto keluarga Anda sendiri bisa dipakai pelaku. Verifikasi lebih kuat dilakukan lewat nomor lama atau melalui kerabat yang Anda kenal.",
+  },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+---
+
+<Layout title={title} description={description} canonicalPath="/lacak-wa-nomor">
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <Navbar client:load />
+  <main id="main" class="pt-16 xs:pt-20 sm:pt-24">
+    <Section>
+      <div class="mx-auto max-w-3xl text-center">
+        <h1 class="text-4xl xs:text-5xl sm:text-6xl font-bold tracking-tight">
+          Lacak Nomor Asing Menghubungi Lewat WhatsApp? Ini yang Bisa Anda Cek
+        </h1>
+        <p class="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
+          Lacak WA nomor sering dicari saat ada pesan dari nomor asing, padahal lokasi
+          tidak bisa dilihat lewat WhatsApp. Yang realistis dilakukan adalah
+          memeriksa dulu apakah nomornya aktif dan dari operator mana, lalu menilai isi
+          pesannya dengan hati-hati. Cek Nomor WA dibawah ini.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-10 w-full max-w-2xl">
+        <HLRLookup client:load currentPath="/lacak-wa-nomor" />
+      </div>
+    </Section>
+
+    <Section background="muted">
+      <article
+        class="prose prose-lg max-w-3xl mx-auto dark:prose-invert [&_a]:text-blue-600 [&_a]:dark:text-blue-400 [&_a]:underline [&_a]:decoration-blue-600/30 [&_a]:dark:decoration-blue-400/30 [&_a]:underline-offset-2 [&_a]:hover:text-blue-700 [&_a]:dark:hover:text-blue-300 [&_a]:hover:decoration-blue-600/60 [&_a]:dark:hover:decoration-blue-400/60 [&_a]:transition-all [&_a]:duration-200"
+      >
+        <h2>Yang Bisa dan Tidak Bisa Dilakukan terhadap Nomor WhatsApp</h2>
+        <p>
+          Anda tidak bisa melihat lokasi, identitas asli, atau isi percakapan pemilik
+          sebuah nomor WhatsApp.
+        </p>
+
+        <p> 
+          <!-- TODO-VERIFIKASI: pernyataan bahwa lokasi hanya tampil jika pemilik membagikannya lewat fitur berbagi lokasi — konfirmasi dengan dokumentasi WhatsApp. -->
+          WhatsApp hanya menampilkan posisi jika pemilik akun sendiri mengirimkannya lewat
+          fitur berbagi lokasi. Yang bisa Anda lakukan adalah melihat apa yang
+          ditampilkan profilnya, memeriksa status dan operator nomornya, serta memblokir
+          dan melaporkan akun yang mengganggu.
+        </p>
+        <p>
+          Waspadai situs, aplikasi, atau tautan yang mengaku bisa "melacak WA" dari nomor
+          saja. Biasanya mereka meminta Anda mengisi data pribadi atau memasang file
+          APK. Alat di halaman ini pun tidak menampilkan data WhatsApp; hasilnya terbatas
+          pada status nomor, operator, dan informasi jaringan.
+        </p>
+
+        <h2>Cek Status Nomor Sebelum Membalas Pesan</h2>
+        <p>
+          Bayangkan Anda menerima pesan: "Halo, ini aku, nomor baru ya." Sebelum
+          membalas, masukkan nomor itu ke kolom di atas. Hasilnya bisa memberi petunjuk
+          awal:
+        </p>
+        <ul>
+          <li>
+            Nomor tidak aktif sama sekali padahal pengirim mengaku sedang berkirim pesan
+            sekarang: janggal, tetapi belum bukti, karena status bisa berubah-ubah.
+          </li>
+          <li>
+            Nomor berawalan +62 tetapi jaringannya milik negara lain: cocokkan dengan
+            klaim pengirim. Orang yang mengaku sedang di Surabaya sebaiknya tidak
+            tersambung ke jaringan luar negeri.
+          </li>
+          <li>Operator dan awalan wajar: tidak otomatis aman.</li>
+        </ul>
+        <p>
+          Perlu diingat, status aktif hanya berarti nomor terdaftar di jaringan seluler.
+          Itu tidak membuktikan nomor tersebut punya akun WhatsApp, apalagi bahwa
+          pengirimnya orang yang ia akui. Cara verifikasi paling andal tetap menghubungi
+          lewat nomor lama atau bertanya kepada kerabat bersama. Untuk membaca hasilnya
+          lebih dalam, lihat
+          <a href="/lacak-lokasi-nomor-hlr">cara kerja HLR</a>.
+        </p>
+
+        <h2>Tanda Akun WhatsApp yang Mencurigakan</h2>
+        <p>
+          Satu tanda saja belum cukup, tetapi beberapa tanda sekaligus patut diwaspadai:
+        </p>
+        <ul>
+          <li>
+            Mengaku saudara, atasan, atau pemilik kos dengan "nomor baru", lalu
+            cepat-cepat meminta uang atau pulsa.
+          </li>
+          <li>
+            Foto profil berupa logo perusahaan, foto artis, atau gambar yang tampak
+            diambil dari internet.
+          </li>
+          <li>Tona mendesak: "urgent", "sekarang juga", atau disertai ancaman.</li>
+          <li>Mengirim tautan pendek atau file berakhiran APK.</li>
+          <li>
+            Gaya bahasa tidak cocok dengan orang yang diklaim, misalnya "atasan" yang
+            tiba-tiba memakai bahasa yang aneh.
+          </li>
+          <li>Meminta kode enam digit yang masuk ke ponsel Anda.</li>
+        </ul>
+        <p>
+          Pola penipuan lebih lengkap dibahas di halaman tentang
+          <a href="/lacak-nomor-penipu">ciri-ciri nomor penipu</a>.
+        </p>
+
+        <h2>Kode OTP dan Akun yang Dibajak</h2>
+        <p>
+          Saat sebuah nomor didaftarkan ke WhatsApp di perangkat baru, WhatsApp
+          mengirim kode enam digit. Siapa pun yang memegang kode itu bisa mengambil alih
+          akun, sehingga kode tersebut tidak boleh diberikan kepada siapa pun. Alasan
+          yang dipakai pelaku bermacam-macam: "kodenya salah kirim ke nomor kamu" atau
+          "tolong bantu verifikasi".
+        </p>
+        <p>
+          Jika akun Anda terlanjur diambil alih dan Anda terlempar keluar, daftarkan
+          ulang nomor Anda di WhatsApp dengan kode baru, lalu aktifkan verifikasi dua
+          langkah. Beri tahu kontak penting bahwa pesan aneh dari akun Anda bukan dari
+          Anda.
+          <!-- TODO-VERIFIKASI: cara melapor ke pusat bantuan WhatsApp untuk akun dibajak — verifikasi langkah resminya sebelum tayang. -->
+          Bila tetap tidak bisa masuk, hubungi pusat bantuan WhatsApp.
+        </p>
+
+        <h2>Pengaturan Privasi yang Mengurangi Risiko</h2>
+        <!-- TODO-VERIFIKASI: nama dan letak menu privasi WhatsApp (foto profil, terakhir dilihat, grup, bisukan penelepon tidak dikenal, verifikasi dua langkah) bisa berubah antarversi — cocokkan dengan versi terbaru. -->
+        <p>
+          Beberapa pengaturan di WhatsApp bisa membuat Anda lebih sulit disasar penipu,
+          meski nama menu dapat berubah antarversi:
+        </p>
+        <ul>
+          <li>
+            Batasi siapa yang melihat foto profil, info, dan status terakhir dilihat,
+            misalnya hanya kontak Anda.
+          </li>
+          <li>
+            Atur siapa yang boleh menambahkan Anda ke grup, supaya tidak mudah ditarik ke
+            grup berisi tautan berbahaya.
+          </li>
+          <li>
+            Aktifkan verifikasi dua langkah sebagai lapisan kedua jika kode OTP bocor.
+          </li>
+          <li>Bisukan panggilan dari nomor tidak dikenal.</li>
+          <li>
+            Periksa berkala fitur berbagi lokasi langsung dan pastikan tidak ada yang
+            aktif tanpa Anda sadari.
+          </li>
+        </ul>
+        <p>
+          Jika nomor asing yang mengganggu Anda juga menelepon atau mengirim SMS, baca
+          <a href="/cek-nomor-tidak-dikenal">panduan menyikapi telepon dan SMS asing</a>.
+          Untuk sekadar memeriksa nomor lain,
+          <a href="/lacak-nomor">cek status nomor dan operatornya</a> kapan pun
+          diperlukan.
+        </p>
+      </article>
+    </Section>
+
+    <Section>
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-3xl xs:text-4xl font-bold tracking-tight text-center">
+          Pertanyaan Seputar WhatsApp dan Nomor Asing
+        </h2>
+        <div class="mt-10 flex flex-col gap-3">
+          {
+            faqItems.map(({ question, answer }) => (
+              <details class="group rounded-xl border border-border bg-background p-5 open:bg-accent/40">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-base font-semibold sm:text-lg">{question}</h3>
+                  <svg
+                    class="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <p class="mt-3 text-sm text-muted-foreground sm:text-base">{answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </Section>
+  </main>
+  <CTABanner client:load />
+  <Footer />
+  <WhatsAppButton client:load />
+</Layout>

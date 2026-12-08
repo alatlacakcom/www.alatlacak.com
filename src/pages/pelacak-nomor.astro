@@ -7,9 +7,9 @@ import Section from "@/components/Section.astro";
 import WhatsAppButton from "@/components/whatsapp-button";
 import Layout from "@/layouts/Layout.astro";
 
-const title = "Pelacak Nomor: Beda HLR, GPS, dan Aplikasi Lokasi";
-const description =
-  "Pelacak nomor ada beberapa jenis. Bandingkan HLR lookup, GPS perangkat, aplikasi lokasi keluarga, dan Find My, plus aturan izin pemilik.";
+import { programPageMeta } from "@/lib/seo-pages";
+
+const { title, description } = programPageMeta("/pelacak-nomor");
 
 const faqItems = [
   {
@@ -20,7 +20,7 @@ const faqItems = [
   {
     question: "Apakah melacak nomor perlu izin pemilik?",
     answer:
-      "Untuk melihat posisi sebuah perangkat, izin pemilik sebaiknya dianggap wajib. Memantau lokasi orang dewasa tanpa sepengetahuannya berpotensi melanggar privasi dan bisa bermasalah secara hukum. Untuk kepastian hukum, tanyakan kepada ahli hukum. Pengecekan status nomor lewat HLR berbeda, karena tidak menampilkan lokasi.",
+      "Untuk melihat posisi sebuah perangkat, izin pemilik sebaiknya dianggap wajib. Memantau lokasi seseorang tanpa sepengetahuannya menyalahi privasi. Pengecekan status nomor lewat HLR berbeda, karena tidak menampilkan lokasi.",
   },
   {
     question: "Apakah aplikasi pelacak aman dipakai?",
@@ -52,7 +52,7 @@ const faqLd = {
     <Section>
       <div class="mx-auto max-w-3xl text-center">
         <h1 class="text-4xl xs:text-5xl sm:text-6xl font-bold tracking-tight">
-          Jenis Pelacak Nomor HP dan Mana yang Cocok untuk Kebutuhan Anda
+          Tool Pelacak Lokasi Nomor dan Memeriksa status nomor HP (tanpa aplikasi)
         </h1>
         <p class="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
           Pelacak nomor bukan satu alat, melainkan beberapa cara berbeda dengan hasil dan
@@ -62,8 +62,8 @@ const faqLd = {
         </p>
       </div>
 
-      <div class="mx-auto mt-10 w-full max-w-(--breakpoint-lg)">
-        <HLRLookup client:load />
+      <div class="mx-auto mt-10 w-full max-w-2xl">
+        <HLRLookup client:load currentPath="/pelacak-nomor" />
       </div>
     </Section>
 
@@ -184,11 +184,9 @@ const faqLd = {
 
         <h2>Izin Pemilik: Garis yang Tidak Boleh Dilewati</h2>
         <p>
-          <!-- TODO-VERIFIKASI: pernyataan hukum tentang memantau lokasi tanpa izin — tentukan apakah perlu merujuk aturan perlindungan data pribadi dan verifikasi rujukannya. -->
-          Memasang pelacak di HP orang dewasa tanpa sepengetahuannya berpotensi
-          melanggar privasi dan dapat bermasalah secara hukum. Untuk kepastian hukum,
-          tanyakan kepada ahli hukum. Pegangan praktisnya: jika pemilik tidak tahu dan
-          tidak setuju, jangan lakukan.
+          Memasang pelacak di HP seseorang tanpa sepengetahuannya menyalahi
+          privasi. Pegangan praktisnya: jika pemilik tidak tahu dan tidak setuju,
+          jangan lakukan.
         </p>
         <p>Pilih berdasarkan situasi:</p>
         <ul>
@@ -205,7 +203,7 @@ const faqLd = {
           </li>
           <li>
             Seseorang dilaporkan hilang atau dalam bahaya: hubungi pihak berwenang,
-            jangan mencari sendiri lewat situs pelacak.
+            jangan mencari lokasi nomor seseorang lewat situs pelacak.
           </li>
         </ul>
       </article>

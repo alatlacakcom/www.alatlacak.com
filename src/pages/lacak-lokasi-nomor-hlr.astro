@@ -7,9 +7,9 @@ import Section from "@/components/Section.astro";
 import WhatsAppButton from "@/components/whatsapp-button";
 import Layout from "@/layouts/Layout.astro";
 
-const title = "Lacak Lokasi Nomor HLR: Apa Itu HLR dan Hasilnya";
-const description =
-  "Lacak lokasi nomor HLR tidak menampilkan posisi GPS. Pahami cara kerja HLR, kode MCC/MNC, dan arti status aktif, roaming, atau porting.";
+import { programPageMeta } from "@/lib/seo-pages";
+
+const { title, description } = programPageMeta("/lacak-lokasi-nomor-hlr");
 
 const faqItems = [
   {
@@ -61,18 +61,18 @@ const faqLd = {
     <Section>
       <div class="mx-auto max-w-3xl text-center">
         <h1 class="text-4xl xs:text-5xl sm:text-6xl font-bold tracking-tight">
-          Memahami HLR: Yang Bisa dan Tidak Bisa Dilihat dari Nomor HP
+          Tool Lacak Nomor HLR Lookup: Data apa saja selain lokasi?
         </h1>
         <p class="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
-          Lacak lokasi nomor HLR sering dikira bisa menunjukkan posisi pemilik nomor di
-          peta. Kenyataannya, HLR lookup hanya memeriksa catatan nomor di jaringan
+          Lacak lokasi nomor HLR sering dikira bisa menunjukkan posisi lokasi akurat pemilik nomor di
+          peta. HLR lookup hanya memeriksa catatan nomor di jaringan
           seluler: apakah nomor aktif, dari operator mana, dan informasi jaringannya.
-          Posisi GPS tidak termasuk di dalamnya, dan halaman ini menjelaskan alasannya.
+          Posisi GPS tidak termasuk di dalamnya. Masukan nomor dibawah ini.
         </p>
       </div>
 
-      <div class="mx-auto mt-10 w-full max-w-(--breakpoint-lg)">
-        <HLRLookup client:load />
+      <div class="mx-auto mt-10 w-full max-w-2xl">
+        <HLRLookup client:load currentPath="/lacak-lokasi-nomor-hlr" />
       </div>
     </Section>
 

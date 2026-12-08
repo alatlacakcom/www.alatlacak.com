@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { getAllPosts } from "@/lib/content";
 import { faq } from "@/components/faq";
 import { serviceInfo } from "@/components/service-info";
+import { liveProgramPages } from "@/lib/seo-pages";
 import { SITE_URL } from "@/lib/site";
 
 export const GET: APIRoute = async () => {
@@ -25,9 +26,13 @@ export const GET: APIRoute = async () => {
     })
     .join("\n\n");
 
+  const guidesSection = liveProgramPages
+    .map((page) => `### [${page.title}](${SITE_URL}${page.href})\n\n${page.meta}`)
+    .join("\n\n");
+
   const body = `# AlatLacak — Konten Lengkap
 
-> Versi lengkap dari ${SITE_URL}/llms.txt — seluruh konten teks halaman utama, penjelasan layanan, FAQ, dan daftar artikel dalam satu file.
+> Versi lengkap dari ${SITE_URL}/llms.txt — seluruh konten teks halaman utama, penjelasan layanan, FAQ, halaman panduan, dan daftar artikel dalam satu file.
 
 ${indexPage?.body ?? ""}
 
@@ -38,6 +43,10 @@ ${serviceSection}
 ## FAQ: Lacak Nomor, Cek Posisi, dan Nomor Penipu
 
 ${faqSection}
+
+## Halaman Panduan
+
+${guidesSection}
 
 ## Artikel
 

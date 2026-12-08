@@ -1,0 +1,228 @@
+---
+import CTABanner from "@/components/cta-banner";
+import Footer from "@/components/Footer.astro";
+import HLRLookup from "@/components/hlr-lookup";
+import Navbar from "@/components/navbar/navbar";
+import Section from "@/components/Section.astro";
+import WhatsAppButton from "@/components/whatsapp-button";
+import Layout from "@/layouts/Layout.astro";
+
+import { programPageMeta } from "@/lib/seo-pages";
+
+const { title, description } = programPageMeta("/lacak-hp-hilang-imei");
+
+const faqItems = [
+  {
+    question: "Bagaimana cara mengecek IMEI ponsel?",
+    answer:
+      "Ada tiga cara umum: tekan *#06# di aplikasi telepon, buka menu informasi ponsel di pengaturan, atau lihat label di kotak kemasan dan di slot SIM atau bodi ponsel pada beberapa model. IMEI juga bisa terlihat di daftar perangkat pada akun Google atau Apple yang terhubung. Lokasi menunya bisa berbeda antarmodel.",
+  },
+  {
+    question: "Bagaimana jika IMEI tidak ketemu?",
+    answer:
+      "Cari di kotak kemasan, struk atau faktur pembelian, kartu garansi, atau daftar perangkat pada akun Google atau Apple yang pernah dipakai di ponsel itu. Beberapa ponsel dual SIM punya dua IMEI, jadi catat keduanya. Jika semuanya gagal, tanyakan ke toko tempat membeli.",
+  },
+  {
+    question: "Apakah IMEI bisa dilacak sendiri oleh orang umum?",
+    answer:
+      "Tidak. Kode IMEI sendiri tidak membuat Anda bisa melihat posisi ponsel lewat situs atau aplikasi umum. Penelusuran berbasis IMEI umumnya hanya bisa dilakukan operator atau aparat melalui proses resmi. Situs yang mengaku bisa melacak lokasi HP hanya dari IMEI patut dicurigai.",
+  },
+  {
+    question: "Apakah IMEI bisa diganti?",
+    answer:
+      "Mengubah IMEI dilarang di sejumlah negara karena sering dipakai untuk menyembunyikan ponsel hasil pencurian. Untuk ketentuan di Indonesia, periksa aturan resmi atau tanyakan kepada pihak berwenang. Anda tidak perlu mencoba mengubah IMEI dalam kondisi apa pun.",
+  },
+  {
+    question: "Apa itu blokir IMEI dan bagaimana caranya?",
+    answer:
+      "Pemblokiran IMEI adalah mencegah ponsel tertentu memakai jaringan seluler sehingga ponsel curian menjadi sulit dipakai. Pengajuannya biasanya melalui operator atau pihak berwenang, sering disertai surat laporan kehilangan. Prosedur dan syaratnya perlu dicek langsung di kanal resmi karena dapat berubah.",
+  },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath="/lacak-hp-hilang-imei"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <Navbar client:load />
+  <main id="main" class="pt-16 xs:pt-20 sm:pt-24">
+    <Section>
+      <div class="mx-auto max-w-3xl text-center">
+        <h1 class="text-4xl xs:text-5xl sm:text-6xl font-bold tracking-tight">
+          Lacak HP Hilang lewat IMEI dan Nomor Ponsel
+        </h1>
+        <p class="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
+          Lacak HP hilang lewat nomor atau IMEI sama-sama sering dicari, tetapi keduanya
+          tidak otomatis menunjukkan posisi ponsel. Nomor hanya bisa diperiksa
+          statusnya, sedangkan IMEI berfungsi sebagai identitas perangkat untuk laporan
+          dan pemblokiran. Masukan nomor ponsel dibawah ini.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-10 w-full max-w-2xl">
+        <HLRLookup client:load currentPath="/lacak-hp-hilang-imei" />
+      </div>
+    </Section>
+
+    <Section background="muted">
+      <article
+        class="prose prose-lg max-w-3xl mx-auto dark:prose-invert [&_a]:text-blue-600 [&_a]:dark:text-blue-400 [&_a]:underline [&_a]:decoration-blue-600/30 [&_a]:dark:decoration-blue-400/30 [&_a]:underline-offset-2 [&_a]:hover:text-blue-700 [&_a]:dark:hover:text-blue-300 [&_a]:hover:decoration-blue-600/60 [&_a]:dark:hover:decoration-blue-400/60 [&_a]:transition-all [&_a]:duration-200"
+      >
+        <h2>Apa Itu IMEI dan Apa Bedanya dengan Nomor HP</h2>
+        <p>
+          IMEI (International Mobile Equipment Identity) adalah kode 15 digit yang
+          mengidentifikasi perangkat ponselnya, sedangkan nomor HP mengidentifikasi
+          kartu SIM. Jika SIM Anda dipindah ke ponsel lain, nomornya ikut pindah,
+          tetapi IMEI tetap menempel pada ponsel lama. Karena itu, kehilangan ponsel
+          melibatkan dua identitas berbeda: nomor yang perlu diamankan, dan perangkat
+          yang perlu dikenali lewat IMEI.
+        </p>
+        <p>
+          Ponsel dual SIM biasanya punya dua IMEI, satu untuk tiap slot. Catat
+          keduanya.
+        </p>
+
+        <h2>Tiga Cara Mengecek IMEI</h2>
+        <ol>
+          <li>
+            <strong>Lewat kode.</strong> Buka aplikasi telepon dan ketik
+            <code>*#06#</code>. IMEI akan muncul di layar tanpa perlu menekan tombol
+            panggil.
+          </li>
+          <li>
+            <strong>Lewat kotak atau label.</strong> IMEI biasanya tercetak pada kotak
+            kemasan, dan pada beberapa model juga pada label di slot SIM atau bodi
+            perangkat.
+          </li>
+          <!-- TODO-VERIFIKASI: letak IMEI di daftar perangkat akun Google dan Apple, serta jalur menu pengaturan di tiap sistem — cocokkan dengan versi terbaru. -->
+          <li>
+            <strong>Lewat akun.</strong> Daftar perangkat pada akun Google atau Apple
+            yang pernah dipakai di ponsel itu bisa menampilkan IMEI, sehingga berguna
+            ketika ponselnya sudah tidak ada di tangan.
+          </li>
+        </ol>
+        <p>
+          Letak menu di pengaturan berbeda-beda tiap merek dan versi sistem, jadi jika
+          kode tidak berhasil, cari "informasi ponsel" atau "tentang ponsel" di
+          pengaturan.
+        </p>
+
+        <h2>Simpan IMEI Sebelum Ponsel Hilang</h2>
+        <p>
+          Mencari IMEI setelah ponsel hilang jauh lebih sulit daripada menyimpannya
+          sejak awal. Lakukan sekarang:
+        </p>
+        <ul>
+          <li>Foto kotak kemasan atau label IMEI, lalu simpan di penyimpanan yang tidak ada di ponsel itu.</li>
+          <li>Catat IMEI di buku catatan, email, atau berkas pribadi yang aman.</li>
+          <li>Simpan struk pembelian dan kartu garansi bersama catatan IMEI.</li>
+          <li>Untuk ponsel dual SIM, catat kedua IMEI.</li>
+        </ul>
+        <p>
+          Contohnya, orang yang kehilangan ponsel di angkutan umum lalu hanya punya
+          nomor dan merek, akan lebih lama mengurus laporan dibanding yang menyimpan
+          foto kotak dan faktur. Jika ponsel Anda sudah hilang, urutan tindakan
+          lengkap ada di panduan
+          <a href="/lacak-hp-hilang">lacak HP hilang lewat nomor</a>.
+        </p>
+
+        <h2>Lapor dan Blokir IMEI</h2>
+        <p>
+          Setelah ponsel Anda laporkan hilang, IMEI dipakai sebagai identitas perangkat
+          dalam laporan ke kepolisian dan sebagai dasar permintaan pemblokiran.
+          Pemblokiran IMEI bertujuan agar ponsel itu sulit dipakai di jaringan
+          seluler, sehingga nilai jualnya menurun bagi pencuri. Pengajuannya biasanya
+          lewat operator atau pihak berwenang, sering disertai surat laporan
+          kehilangan.
+        </p>
+        <!-- TODO-VERIFIKASI: prosedur resmi pemblokiran IMEI di Indonesia (pihak berwenang atau kanal yang menangani, dokumen yang diminta, apakah lewat operator) — verifikasi sebelum tayang. -->
+        <p>
+          Prosedur, syarat dokumen, dan kanalnya bisa berubah dan berbeda-beda, jadi
+          tanyakan langsung ke operator Anda dan ke kantor kepolisian terdekat. Jangan
+          mengandalkan informasi dari situs yang tidak jelas pengelolanya.
+        </p>
+
+        <h2>Mitos: IMEI Bisa Dilacak Sendiri oleh Siapa Saja</h2>
+        <p>
+          Banyak situs dan konten media sosial menjanjikan lokasi ponsel hanya dari
+          IMEI. Kenyataannya, mengetahui IMEI tidak memberi Anda akses ke posisi
+          ponsel.
+          <!-- TODO-VERIFIKASI: pernyataan bahwa penelusuran berbasis IMEI umumnya hanya oleh operator atau aparat melalui proses resmi — konfirmasi. -->
+          Penelusuran berbasis IMEI umumnya hanya dapat dilakukan operator atau aparat
+          melalui proses resmi, bukan sesuatu yang tersedia di situs umum.
+        </p>
+        <p>
+          Situs yang meminta Anda memasukkan IMEI sambil meminta data pribadi, uang,
+          atau memasang aplikasi patut dicurigai. Demikian pula tawaran "mengganti
+          IMEI" untuk menghidupkan ponsel yang diblokir:
+          <!-- TODO-VERIFIKASI: aturan di Indonesia tentang pengubahan IMEI dan sanksinya — verifikasi, lalu tentukan apakah perlu dicantumkan. -->
+          mengubah IMEI dilarang di sejumlah negara, dan Anda sebaiknya memeriksa
+          ketentuan resmi di Indonesia sebelum bertindak.
+        </p>
+
+        <h2>Peran Alat Cek Nomor Saat HP Hilang</h2>
+        <p>
+          Alat di atas hanya menampilkan status nomor, operator, dan informasi
+          jaringan. Berguna untuk mengetahui apakah nomor di ponsel yang hilang masih
+          aktif, misalnya setelah Anda meminta SIM diblokir. Anda bisa
+          <a href="/lacak-nomor">cek status nomor lewat HLR</a>, tetapi hasilnya tidak
+          menunjukkan posisi ponsel atau siapa yang memegangnya. Penjelasan tentang
+          <a href="/lacak-lokasi-nomor-hlr">mengapa hasil HLR bukan lokasi</a> ada di
+          artikel tersendiri.
+        </p>
+        <p>
+          Untuk gambaran menyeluruh tentang cara yang tersedia dan izin yang
+          dibutuhkan masing-masing, baca ulasan tentang
+          <a href="/pelacak-nomor">beda jenis pelacak</a>.
+        </p>
+      </article>
+    </Section>
+
+    <Section>
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-3xl xs:text-4xl font-bold tracking-tight text-center">
+          Pertanyaan Seputar IMEI dan HP Hilang
+        </h2>
+        <div class="mt-10 flex flex-col gap-3">
+          {
+            faqItems.map(({ question, answer }) => (
+              <details class="group rounded-xl border border-border bg-background p-5 open:bg-accent/40">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-base font-semibold sm:text-lg">{question}</h3>
+                  <svg
+                    class="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <p class="mt-3 text-sm text-muted-foreground sm:text-base">{answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </Section>
+  </main>
+  <CTABanner client:load />
+  <Footer />
+  <WhatsAppButton client:load />
+</Layout>

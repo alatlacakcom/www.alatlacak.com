@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { getAllPosts } from "@/lib/content";
+import { liveProgramPages } from "@/lib/seo-pages";
 import { SITE_URL } from "@/lib/site";
 
 export const GET: APIRoute = async () => {
@@ -12,6 +13,10 @@ export const GET: APIRoute = async () => {
     })
     .join("\n");
 
+  const guideLines = liveProgramPages
+    .map((page) => `- [${page.label}](${SITE_URL}${page.href}): ${page.meta}`)
+    .join("\n");
+
   const body = `# AlatLacak
 
 > AlatLacak.com adalah layanan cek posisi nomor HP Indonesia berbasis data HLR (Home Location Register). Masukkan nomor dan sistem menampilkan operator serta perkiraan wilayah registrasi kartu SIM dalam hitungan detik — bukan pelacakan GPS atau posisi real-time.
@@ -21,9 +26,7 @@ Layanan ini membantu memverifikasi nomor tak dikenal: mengenali operator (Telkom
 ## Halaman
 
 - [Beranda](${SITE_URL}/): Cek operator, status, dan perkiraan wilayah registrasi nomor HP.
-- [Lacak Nomor](${SITE_URL}/lacak-nomor): Verifikasi nomor tidak dikenal dan waspada penipuan telepon.
-- [Lacak Lokasi Nomor HLR](${SITE_URL}/lacak-lokasi-nomor-hlr): Penjelasan cara kerja HLR, kode MCC/MNC, dan arti status aktif, roaming, porting.
-- [Pelacak Nomor](${SITE_URL}/pelacak-nomor): Perbandingan HLR lookup, GPS perangkat, aplikasi lokasi keluarga, dan Find My beserta aturan izin.
+${guideLines}
 - [Blog](${SITE_URL}/blog): Artikel, panduan, dan analisis seputar HLR, operator, dan keamanan digital.
 - [Tentang](${SITE_URL}/about): Informasi tentang layanan AlatLacak.
 - [Kontak](${SITE_URL}/contact): Hubungi tim AlatLacak.

@@ -12,6 +12,8 @@ import {
   Clock,
 } from "lucide-react";
 import AITextLoading from "@/components/ai-text-loading";
+import Link from "@/shims/next-link";
+import { relatedPages } from "@/lib/seo-pages";
 import HlrMap from "@/components/hlr-map";
 import HlrContactTable from "@/components/hlr-contact-table";
 import HlrResultTable from "@/components/hlr-result-table";
@@ -141,7 +143,12 @@ function LocationSection({ data, geo }: { data: HlrData; geo: GeoResult | null }
   );
 }
 
-export default function HLRLookup() {
+interface HLRLookupProps {
+  /** Path halaman saat ini — dipakai untuk menyaring rekomendasi "Cek nomor lain". */
+  currentPath?: string;
+}
+
+export default function HLRLookup({ currentPath }: HLRLookupProps) {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [submittedNumber, setSubmittedNumber] = useState("");
   const [data, setData] = useState<HlrData | null>(null);
@@ -338,8 +345,11 @@ export default function HLRLookup() {
   }
 
   const isLoading = phase === "loading";
-  const canSubmit = phoneNumber.trim().length > 0 && !isLoading && cooldown === 0;
+  const formLocked = phase === "done" && data !== null;
+  const canSubmit =
+    phoneNumber.trim().length > 0 && !isLoading && !formLocked && cooldown === 0;
   const notFound = data !== null && isHlrNotFound(data);
+  const recommendations = relatedPages.filter((page) => page.href !== currentPath);
 
   return (
     <div className="w-full text-left">
@@ -362,7 +372,7 @@ export default function HLRLookup() {
           placeholder={`Ketik nomor HP, contoh: ${EXAMPLE_PHONE}`}
           value={phoneNumber}
           onChange={handleChange}
-          disabled={isLoading}
+          disabled={isLoading || formLocked}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? "hlr-error" : undefined}
           className="w-full bg-transparent px-2 pt-1 pb-3 text-base sm:text-lg text-foreground placeholder:text-muted-foreground outline-none disabled:cursor-not-allowed disabled:opacity-60"
@@ -481,14 +491,30 @@ export default function HLRLookup() {
               )}
 
               {phase === "done" && (
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80 transition-colors hover:bg-muted animate-fade-in"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                  Cek nomor lain
-                </button>
+                <div className="mt-4 animate-fade-in">
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80 transition-colors hover:bg-muted"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    Cek nomor lain
+                  </button>
+                  <p className="mt-4 text-xs font-medium text-muted-foreground">
+                    Jelajahi topik terkait:
+                  </p>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {recommendations.map((page) => (
+                      <Link
+                        key={page.href}
+                        href={page.href}
+                        className="inline-flex items-center rounded-full border border-border px-3 py-1 text-xs text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
+                      >
+                        {page.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
           </div>

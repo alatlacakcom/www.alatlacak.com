@@ -1,0 +1,246 @@
+---
+import CTABanner from "@/components/cta-banner";
+import Footer from "@/components/Footer.astro";
+import HLRLookup from "@/components/hlr-lookup";
+import Navbar from "@/components/navbar/navbar";
+import Section from "@/components/Section.astro";
+import WhatsAppButton from "@/components/whatsapp-button";
+import Layout from "@/layouts/Layout.astro";
+
+import { programPageMeta } from "@/lib/seo-pages";
+
+const { title, description } = programPageMeta("/lacak-nomor-penipu");
+
+const faqItems = [
+  {
+    question: "Apa saja ciri nomor penipu?",
+    answer:
+      "Tidak ada ciri nomor yang pasti, sebab penipu bisa memakai nomor biasa. Yang lebih bisa diandalkan adalah pola pesannya: mendesak, meminta kode OTP atau PIN, menjanjikan hadiah yang tidak pernah Anda ikuti, mengaku petugas perusahaan lewat nomor pribadi, atau menyuruh membuka tautan dan memasang file APK. Dua ciri atau lebih sekaligus adalah alasan kuat untuk berhenti menanggapi.",
+  },
+  {
+    question: "Apa yang harus dilakukan jika sudah terlanjur memberikan kode OTP?",
+    answer:
+      "Bertindak cepat: ganti kata sandi akun yang terkait, keluarkan semua perangkat yang tidak dikenal dari pengaturan akun, aktifkan verifikasi dua langkah, dan hubungi penyedia layanan atau bank lewat kanal resmi jika ada transaksi mencurigakan. Simpan tangkapan layar percakapan sebagai bukti.",
+  },
+  {
+    question: "Apakah lokasi nomor penipu bisa dilacak?",
+    answer:
+      "Lewat situs atau alat umum, tidak. Alat cek nomor hanya menampilkan status, operator, dan informasi jaringan, bukan posisi pelaku. Penelusuran yang lebih jauh umumnya bergantung pada operator dan aparat penegak hukum melalui proses resmi, sehingga bukti yang Anda simpan sangat berguna untuk laporan.",
+  },
+  {
+    question: "Bagaimana cara melapor jika menerima atau menjadi korban penipuan?",
+    answer:
+      "Kumpulkan bukti, lalu laporkan melalui kanal resmi. Pilihannya biasanya meliputi aduan lewat layanan pemerintah yang berwenang, laporan ke kepolisian, dan pengaduan ke operator seluler untuk nomor yang bersangkutan. Nama dan prosedur tiap layanan sebaiknya dicek langsung di situs resminya karena bisa berubah.",
+  },
+  {
+    question: "Bukti apa yang perlu disimpan?",
+    answer:
+      "Simpan tangkapan layar percakapan lengkap beserta nomor dan waktunya, tautan atau nama file yang dikirim, nomor rekening atau dompet digital yang diminta jika ada, riwayat panggilan, serta bukti transfer jika sudah terjadi pembayaran. Jangan hapus percakapan aslinya.",
+  },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+---
+
+<Layout title={title} description={description} canonicalPath="/lacak-nomor-penipu">
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <Navbar client:load />
+  <main id="main" class="pt-16 xs:pt-20 sm:pt-24">
+    <Section>
+      <div class="mx-auto max-w-3xl text-center">
+        <h1 class="text-4xl xs:text-5xl sm:text-6xl font-bold tracking-tight">
+          Alat Lacak Nomor Penipu? Kenali Cirinya dan Langkah Melihat Lokasi
+        </h1>
+        <p class="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
+          Mencari lokasi nomor penipu adalah dorongan yang wajar setelah menerima pesan
+          yang meresahkan. Namun posisi pelaku tidak bisa dilihat lewat situs pengecekan
+          nomor, sehingga langkah yang berguna adalah mengenali pola penipuannya,
+          memeriksa nomornya, dan menyimpan bukti. Halaman ini menuntun Anda melewati
+          ketiganya. Masukan nomor dibawah ini dan cek lokasi nomor penipu.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-10 w-full max-w-2xl">
+        <HLRLookup client:load currentPath="/lacak-nomor-penipu" />
+      </div>
+    </Section>
+
+    <Section background="muted">
+      <article
+        class="prose prose-lg max-w-3xl mx-auto dark:prose-invert [&_a]:text-blue-600 [&_a]:dark:text-blue-400 [&_a]:underline [&_a]:decoration-blue-600/30 [&_a]:dark:decoration-blue-400/30 [&_a]:underline-offset-2 [&_a]:hover:text-blue-700 [&_a]:dark:hover:text-blue-300 [&_a]:hover:decoration-blue-600/60 [&_a]:dark:hover:decoration-blue-400/60 [&_a]:transition-all [&_a]:duration-200"
+      >
+        <h2>Pola Penipuan yang Paling Sering Muncul</h2>
+        <p>
+          Modusnya berganti kemasan, tetapi intinya berulang:
+        </p>
+        <ul>
+          <li>
+            <strong>Meminta OTP.</strong> Pelaku memicu pengiriman kode ke ponsel Anda
+            lalu meminta Anda menyebutkannya, dengan dalih salah kirim atau verifikasi
+            akun.
+          </li>
+          <li>
+            <strong>Hadiah atau undian.</strong> Anda diberi tahu menang sesuatu yang
+            tidak pernah Anda ikuti, lalu diminta membayar "biaya administrasi".
+          </li>
+          <li>
+            <strong>Mengaku petugas.</strong> Penelepon mengaku dari bank, kurir, atau
+            perusahaan, dan mengatakan ada masalah dengan akun atau paket Anda.
+          </li>
+          <li>
+            <strong>Tautan atau file APK.</strong> Anda diminta membuka tautan atau
+            memasang aplikasi dengan alasan tagihan, foto, atau undangan.
+          </li>
+        </ul>
+        <p>
+          Kunci pertahanannya sama untuk semua pola: jangan membagikan kode apa pun dan
+          jangan memasang file dari pengirim yang tidak Anda kenal.
+        </p>
+
+        <h2>Ciri Nomor dan Pesan yang Patut Dicurigai</h2>
+        <p>
+          Nomor penipu tidak punya tanda khusus. Yang bisa dinilai adalah perilaku
+          pesannya:
+        </p>
+        <ul>
+          <li>Mendesak: "sekarang juga", "akun diblokir hari ini".</li>
+          <li>Meminta kode enam digit atau PIN.</li>
+          <li>
+            Menjanjikan uang, hadiah, atau pekerjaan ringan dengan bayaran besar.
+          </li>
+          <li>Menyuruh pindah percakapan ke aplikasi lain atau ke tautan tertentu.</li>
+          <li>Mengaku dari perusahaan, tetapi memakai nomor pribadi dan bahasa yang janggal.</li>
+        </ul>
+        <p>
+          Satu ciri belum cukup untuk memvonis. Dua ciri atau lebih, apalagi disertai
+          permintaan data atau uang, cukup untuk berhenti menanggapi. Untuk kasus yang
+          baru sebatas misterius, baca panduan tentang
+          <a href="/cek-nomor-tidak-dikenal">telepon dan SMS dari nomor yang tidak dikenal</a>.
+        </p>
+
+        <h2>Memeriksa Nomor Sebelum Menanggapi</h2>
+        <p>
+          Masukkan nomor di kolom atas untuk
+          <a href="/lacak-nomor">cek status dan operator nomor</a>. Hasilnya bisa
+          dipakai untuk mencocokkan cerita pengirim. Orang yang mengaku petugas resmi
+          tetapi menelepon dari nomor seluler yang kini tidak aktif patut dipertanyakan,
+          begitu pula nomor berawalan +62 yang jaringannya ternyata milik negara lain.
+        </p>
+        <p>
+          Tetapi hasil ini hanya petunjuk. Nomor yang aktif bukan jaminan pemiliknya
+          jujur, dan nomor yang tidak aktif bukan bukti bahwa itu penipu. Lokasi, nama
+          pemilik, dan data pribadinya tidak ditampilkan. Penjelasan teknisnya ada di
+          artikel <a href="/lacak-lokasi-nomor-hlr">arti hasil HLR</a>.
+        </p>
+
+        <h2>Terlanjur Memberi OTP atau Membuka Tautan</h2>
+        <p>
+          Jangan panik dan jangan menyalahkan diri; yang menentukan adalah kecepatan
+          bertindak:
+        </p>
+        <ol>
+          <li>Ganti kata sandi akun yang terkait, mulai dari email dan akun finansial.</li>
+          <li>
+            Keluarkan perangkat yang tidak dikenal dari pengaturan keamanan akun, lalu
+            aktifkan verifikasi dua langkah.
+          </li>
+          <li>
+            Jika yang bocor adalah kode WhatsApp, ikuti langkah pemulihan di panduan
+            <a href="/lacak-wa-nomor"> kode OTP WhatsApp</a>.
+          </li>
+          <!-- TODO-VERIFIKASI: prosedur bank untuk menghubungi dan memblokir rekening/kartu setelah transfer akibat penipuan — verifikasi. -->
+          <li>
+            Jika sudah ada transfer atau transaksi, hubungi bank atau penyedia dompet
+            digital lewat kanal resminya secepat mungkin.
+          </li>
+          <li>
+            Jika Anda memasang file APK, hapus aplikasi itu dan jalankan pemindaian
+            keamanan; bila ragu, pertimbangkan mengatur ulang ponsel setelah
+            mencadangkan data penting.
+          </li>
+        </ol>
+        <p>
+          Semakin cepat langkah ini dilakukan, semakin kecil peluang akun
+          disalahgunakan.
+        </p>
+
+        <h2>Menyimpan Bukti dengan Rapi</h2>
+        <p>
+          Bukti sering menentukan apakah laporan Anda bisa ditindaklanjuti. Simpan:
+        </p>
+        <ul>
+          <li>tangkapan layar percakapan lengkap yang memuat nomor dan waktu,</li>
+          <li>tautan atau nama file yang dikirim, tanpa membukanya lagi,</li>
+          <li>riwayat panggilan,</li>
+          <li>nomor rekening atau dompet digital yang diminta pelaku,</li>
+          <li>bukti transfer jika sudah terjadi pembayaran.</li>
+        </ul>
+        <p>
+          Jangan menghapus percakapan asli. Salin bukti ke tempat lain, misalnya
+          penyimpanan awan atau komputer, agar tidak hilang bila ponsel bermasalah.
+        </p>
+
+        <h2>Melapor: ke Mana dan Bagaimana</h2>
+        <!-- TODO-VERIFIKASI: nama layanan aduan resmi pemerintah untuk laporan penipuan nomor/transaksi (dan alamat situsnya) — verifikasi sebelum menyebut nama. -->
+        <!-- TODO-VERIFIKASI: prosedur melapor ke kepolisian dan ke operator seluler (kanal, dokumen yang diminta) — verifikasi. -->
+        <p>
+          Setelah bukti terkumpul, Anda bisa melapor lewat beberapa jalur: layanan
+          aduan resmi dari pemerintah, kepolisian, dan operator seluler untuk nomor
+          yang bersangkutan. Nama layanan, syarat dokumen, dan alurnya dapat berubah,
+          sehingga sebaiknya diperiksa langsung di situs resmi masing-masing sebelum
+          Anda mengirim laporan.
+        </p>
+        <p>
+          Melapor tidak menjamin pelaku langsung ditemukan, tetapi laporan membantu
+          pihak berwenang melihat pola dan, bila diperlukan, menindaklanjutinya.
+          <!-- TODO-VERIFIKASI: pernyataan bahwa penelusuran lanjutan bergantung pada operator dan aparat lewat proses resmi — konfirmasi redaksinya. -->
+          Penelusuran lokasi pelaku bukan sesuatu yang bisa Anda lakukan sendiri lewat
+          situs; itu bergantung pada operator dan aparat melalui proses resmi.
+        </p>
+      </article>
+    </Section>
+
+    <Section>
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-3xl xs:text-4xl font-bold tracking-tight text-center">
+          Pertanyaan Seputar Penipuan Nomor
+        </h2>
+        <div class="mt-10 flex flex-col gap-3">
+          {
+            faqItems.map(({ question, answer }) => (
+              <details class="group rounded-xl border border-border bg-background p-5 open:bg-accent/40">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-base font-semibold sm:text-lg">{question}</h3>
+                  <svg
+                    class="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <p class="mt-3 text-sm text-muted-foreground sm:text-base">{answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </Section>
+  </main>
+  <CTABanner client:load />
+  <Footer />
+  <WhatsAppButton client:load />
+</Layout>

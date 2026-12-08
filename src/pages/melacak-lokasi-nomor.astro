@@ -1,0 +1,268 @@
+---
+import CTABanner from "@/components/cta-banner";
+import Footer from "@/components/Footer.astro";
+import HLRLookup from "@/components/hlr-lookup";
+import Navbar from "@/components/navbar/navbar";
+import Section from "@/components/Section.astro";
+import WhatsAppButton from "@/components/whatsapp-button";
+import Layout from "@/layouts/Layout.astro";
+import { programPageMeta } from "@/lib/seo-pages";
+
+const { title, description } = programPageMeta("/melacak-lokasi-nomor");
+
+const faqItems = [
+  {
+    question: "Apakah melacak nomor lewat situs ini bisa menunjukkan posisi pemilik secara tepat?",
+    answer:
+      "Tidak. Hasil cek hanya menampilkan data jaringan seperti operator, status nomor, dan wilayah registrasi. Tidak ada titik GPS, alamat rumah, atau posisi pemilik secara langsung.",
+  },
+  {
+    question: "Perlu install aplikasi atau daftar akun untuk melacak nomor?",
+    answer:
+      "Tidak perlu. Cukup buka halaman, ketik nomor lengkap, lalu jalankan cek lewat browser di HP atau komputer.",
+  },
+  {
+    question: "Format nomor apa yang harus saya ketik?",
+    answer:
+      "Gunakan nomor lengkap, boleh diawali 08 atau kode negara +62. Hindari spasi, tanda hubung, dan karakter lain agar nomor terbaca dengan benar.",
+  },
+  {
+    question: "Kenapa hasil cek nomor saya kosong atau berstatus tidak aktif?",
+    answer:
+      "Kemungkinannya nomor sudah hangus, sedang tidak terjangkau jaringan, salah ketik, atau datanya tidak tersedia. Periksa ulang digitnya, lalu coba lagi beberapa saat kemudian.",
+  },
+  {
+    question: "Seberapa sering hasil pelacakan diperbarui?",
+    answer:
+      "Setiap cek mengambil data saat itu juga, tetapi ini bukan pelacakan waktu nyata. Hasilnya tidak berubah mengikuti pergerakan pemilik nomor.",
+  },
+  {
+    question: "Bolehkah saya melacak nomor orang lain?",
+    answer:
+      "Gunakan hanya untuk keperluan wajar, misalnya memeriksa telepon tidak dikenal. Jangan dipakai untuk menguntit atau mengganggu privasi orang lain.",
+  },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+---
+
+<Layout title={title} description={description} canonicalPath="/melacak-lokasi-nomor">
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <Navbar client:load />
+  <main id="main" class="pt-16 xs:pt-20 sm:pt-24">
+    <Section>
+      <div class="mx-auto max-w-3xl text-center">
+        <h1 class="text-4xl xs:text-5xl sm:text-6xl font-bold tracking-tight">
+          Alat Melacak Lokasi HP Lewat Cek HLR, Modal Nomor Selular
+        </h1>
+        <p class="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
+          Melacak nomor HP bisa dilakukan dalam hitungan detik: ketik nomor di kolom
+          cek, jalankan pencarian, lalu baca hasilnya. Panduan ini menunjukkan
+          langkahnya dari awal sampai akhir, lengkap dengan contoh nyata dan batasan
+          yang perlu Anda tahu supaya tidak berharap lebih dari yang bisa diberikan. 
+          Input nomor dibawah ini untuk memulai.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-10 w-full max-w-2xl">
+        <HLRLookup client:load currentPath="/melacak-lokasi-nomor" />
+      </div>
+    </Section>
+
+    <Section background="muted">
+      <article
+        class="prose prose-lg max-w-3xl mx-auto dark:prose-invert [&_a]:text-blue-600 [&_a]:dark:text-blue-400 [&_a]:underline [&_a]:decoration-blue-600/30 [&_a]:dark:decoration-blue-400/30 [&_a]:underline-offset-2 [&_a]:hover:text-blue-700 [&_a]:dark:hover:text-blue-300 [&_a]:hover:decoration-blue-600/60 [&_a]:dark:hover:decoration-blue-400/60 [&_a]:transition-all [&_a]:duration-200"
+      >
+        <h2>Tutorial: Melacak Nomor dalam 4 Langkah</h2>
+        <p>
+          Anda tidak perlu keahlian teknis. Ikuti urutan berikut.
+        </p>
+        <ol>
+          <li>
+            <strong>Siapkan nomor yang lengkap.</strong> Salin nomor langsung dari
+            riwayat panggilan atau pesan agar tidak ada digit yang salah.
+            <!-- TODO-VERIFIKASI: pastikan nomor di FAQ bisa diketik dengan awalan 08 dan +62 pada komponen input yang dipakai. -->
+            Boleh memakai awalan 08 atau +62.
+          </li>
+          <li>
+            <strong>Masukkan nomor ke kolom cek</strong> di bagian atas halaman ini.
+            Pastikan tidak ada spasi atau tanda hubung di tengah nomor.
+          </li>
+          <li>
+            <strong>Tekan tombol cek</strong> dan tunggu hasil muncul. Biasanya hanya
+            beberapa detik.
+          </li>
+          <li>
+            <strong>Baca hasilnya dengan teliti.</strong> Perhatikan operator, status
+            nomor, dan wilayah yang tampil. Penjelasan tiap kolom ada di panduan
+            <a href="/cek-posisi">arti setiap kolom hasil cek</a>.
+          </li>
+        </ol>
+        <p>
+          <!-- TODO-VERIFIKASI: pastikan teks 'status nomor' dan 'wilayah registrasi' sesuai field yang benar-benar dikembalikan API HLR di situs (nama dan jumlah field). -->
+          Contoh tampilan hasil di bawah ini <strong>fiktif</strong> dan hanya untuk
+          ilustrasi:
+        </p>
+        <div class="overflow-x-auto not-prose">
+          <table class="w-full border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-border text-left">
+                <th class="py-3 pr-4 font-semibold">Field</th>
+                <th class="py-3 font-semibold">Contoh isi (fiktif)</th>
+              </tr>
+            </thead>
+            <tbody class="text-muted-foreground">
+              <tr class="border-b border-border">
+                <td class="py-3 pr-4 font-medium text-foreground">Nomor</td>
+                <td class="py-3">0812-XXXX-XXXX</td>
+              </tr>
+              <tr class="border-b border-border">
+                <td class="py-3 pr-4 font-medium text-foreground">Operator</td>
+                <td class="py-3">Contoh Operator A</td>
+              </tr>
+              <tr class="border-b border-border">
+                <td class="py-3 pr-4 font-medium text-foreground">Status</td>
+                <td class="py-3">Aktif</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-medium text-foreground">Wilayah registrasi</td>
+                <td class="py-3">Jawa Timur</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- TODO-VERIFIKASI: ganti contoh nomor ilustratif jika komponen memakai format input atau masking yang berbeda. -->
+        <p>
+          Jika angka di hasil tidak sesuai dugaan Anda, jangan langsung menyimpulkan.
+          Cek ulang nomor yang diketik terlebih dahulu.
+        </p>
+
+        <h2>Contoh Skenario: Ada Telepon dari Nomor yang Tidak Dikenal</h2>
+        <p>
+          Misalnya siang tadi ada panggilan masuk dari nomor asing yang tidak Anda
+          simpan, lalu panggilan itu terputus sebelum sempat diangkat. Anda penasaran
+          siapa yang menghubungi.
+        </p>
+        <ol>
+          <li>Buka riwayat panggilan, lalu salin nomor tersebut.</li>
+          <li>Tempel ke kolom cek di halaman ini dan jalankan cek.</li>
+          <li>
+            Lihat hasilnya: ternyata nomor itu berstatus aktif dan terdaftar pada
+            operator tertentu.
+          </li>
+          <li>
+            Gunakan informasi itu sebagai bahan pertimbangan. Operator dan wilayah
+            yang cocok dengan kota Anda bisa jadi petunjuk bahwa itu panggilan dari
+            kenalan atau layanan lokal. Jika tidak cocok, jangan mengambil
+            kesimpulan, dan tidak perlu langsung menelepon balik.
+          </li>
+        </ol>
+        <p>
+          Hasil cek tidak mengungkap siapa pemilik nomor. Untuk langkah lanjutan
+          terhadap nomor yang mencurigakan, pelajari juga cara menghadapi nomor yang
+          tidak dikenal di halaman khusus untuk topik itu.
+        </p>
+
+        <h2>Apa yang Bisa Dan Tidak Bisa Ditunjukkan</h2>
+        <p>
+          Agar ekspektasi tepat, ingat beberapa batasan berikut:
+        </p>
+        <ul>
+          <li><strong>Bukan GPS.</strong> Hasil cek tidak menampilkan titik koordinat atau posisi pemilik di peta.</li>
+          <li><strong>Bukan pelacakan waktu nyata.</strong> Data yang tampil adalah kondisi saat Anda menjalankan cek, bukan pergerakan yang berlangsung terus-menerus.</li>
+          <li><strong>Tidak menampilkan nama pemilik atau alamat.</strong> Informasi pribadi tidak termasuk dalam hasil.</li>
+          <li><strong>Tidak melacak akun lain.</strong> Cek nomor tidak membuka WhatsApp, rekening bank, atau isi perangkat siapa pun.</li>
+        </ul>
+        <p>
+          Penjelasan lebih dalam tentang cara kerja di balik layar ada di
+          <a href="/lacak-lokasi-nomor-hlr"> penjelasan teknis HLR dan MCC-MNC</a>.
+        </p>
+
+        <h2>Kesalahan Umum Saat Melacak Nomor</h2>
+        <p>
+          Beberapa hal kecil sering membuat hasil terlihat aneh:
+        </p>
+        <ul>
+          <li>
+            <strong>Digit tertukar atau kurang.</strong> Ini penyebab paling sering.
+            Salin-tempel lebih aman daripada mengetik ulang.
+          </li>
+          <li>
+            <strong>Format campur.</strong> Menulis +62 lalu menambahkan 0 di depannya
+            akan menghasilkan nomor yang salah.
+          </li>
+          <li>
+            <strong>Mengharapkan lokasi persis.</strong> Jika Anda butuh posisi detail
+            perangkat, cek nomor bukan alatnya.
+          </li>
+          <li>
+            <strong>Hanya sekali cek lalu menyimpulkan.</strong> Jika hasil meragukan,
+            ulangi cek beberapa saat kemudian untuk memastikan.
+          </li>
+        </ul>
+
+        <h2>Pilih Alat Pelacak yang Sesuai Kebutuhan</h2>
+        <p>
+          Setelah memahami cara melacak nomor lewat cek jaringan, Anda mungkin ingin
+          membandingkannya dengan pendekatan lain. Lihat
+          <a href="/pelacak-nomor">perbandingan jenis pelacak nomor</a> untuk memahami
+          kapan tiap jenis cocok dipakai. Kalau Anda ingin langsung mencoba cek di
+          halaman utamanya, buka <a href="/lacak-nomor">alat lacak nomor</a>.
+        </p>
+
+        <h2>Gunakan dengan Bijak</h2>
+        <p>
+          Fitur cek nomor dibuat untuk memeriksa nomor yang menghubungi Anda atau
+          memverifikasi nomor sebelum dihubungi. Jangan memakainya untuk memantau,
+          menguntit, atau mengganggu orang lain. Bila Anda merasa terancam atau
+          menjadi korban penipuan, simpan bukti panggilan dan pesan, lalu laporkan ke
+          pihak berwenang atau layanan resmi operator yang bersangkutan.
+        </p>
+      </article>
+    </Section>
+
+    <Section>
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-3xl xs:text-4xl font-bold tracking-tight text-center">
+          Pertanyaan Seputar Melacak Nomor
+        </h2>
+        <div class="mt-10 flex flex-col gap-3">
+          {
+            faqItems.map(({ question, answer }) => (
+              <details class="group rounded-xl border border-border bg-background p-5 open:bg-accent/40">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-base font-semibold sm:text-lg">{question}</h3>
+                  <svg
+                    class="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                {/* TODO-VERIFIKASI: pastikan klaim 'tanpa daftar akun dan tanpa install' sesuai kebijakan situs saat rilis (misalnya tidak ada batas cek harian yang mewajibkan login). */}
+                <p class="mt-3 text-sm text-muted-foreground sm:text-base">{answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </Section>
+  </main>
+  <CTABanner client:load />
+  <Footer />
+  <WhatsAppButton client:load />
+</Layout>

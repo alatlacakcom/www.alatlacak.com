@@ -1,0 +1,222 @@
+---
+import CTABanner from "@/components/cta-banner";
+import Footer from "@/components/Footer.astro";
+import HLRLookup from "@/components/hlr-lookup";
+import Navbar from "@/components/navbar/navbar";
+import Section from "@/components/Section.astro";
+import WhatsAppButton from "@/components/whatsapp-button";
+import Layout from "@/layouts/Layout.astro";
+
+import { programPageMeta } from "@/lib/seo-pages";
+
+const { title, description } = programPageMeta("/cek-nomor-tidak-dikenal");
+
+const faqItems = [
+  {
+    question: "Kapan sebaiknya telepon dari nomor tidak dikenal tidak diangkat?",
+    answer:
+      "Jika Anda tidak sedang menunggu kabar dari siapa pun, nomornya berawalan negara yang tidak Anda kenal, atau nomor serupa menelepon beberapa kali berturut-turut, tidak mengangkat adalah pilihan yang wajar. Jika sudah terangkat, jangan menyebutkan data pribadi, kode OTP, atau PIN, dan akhiri panggilan jika lawan bicara mendesak.",
+  },
+  {
+    question: "Apa maksud telepon yang hanya berdering sekali?",
+    answer:
+      "Pola ini kerap dipakai agar korban penasaran dan menelepon balik, terutama dari nomor luar negeri. Menelepon balik dapat berujung biaya panggilan internasional yang tidak Anda duga. Cara paling aman adalah mengabaikannya, atau memblokir nomor tersebut jika terulang.",
+  },
+  {
+    question: "Apakah SMS berisi tautan dari nomor asing aman dibuka?",
+    answer:
+      "Sebaiknya jangan dibuka, terutama jika disertai hadiah, tagihan mendadak, atau ancaman. Tautan semacam itu bisa mengarah ke halaman tiruan yang meminta data, atau mengunduh file berbahaya. Jika Anda merasa pesan itu mungkin benar, hubungi perusahaan atau lembaga terkait lewat kanal resmi yang Anda cari sendiri.",
+  },
+  // TODO-VERIFIKASI: pernyataan bahwa tampilan nomor penelepon dapat dipalsukan — konfirmasi redaksinya.
+  {
+    question: "Apakah nomor berawalan +62 pasti nomor lokal?",
+    answer:
+      "Tidak. Awalan +62 hanya menunjukkan format nomor Indonesia. Dalam kondisi tertentu, nomor yang tampil di layar bisa dipalsukan sehingga terlihat seperti nomor lokal. Karena itu, nada pembicaraan dan isi permintaan lebih penting dinilai daripada tampilan nomornya saja.",
+  },
+  {
+    question: "Perlukah menelepon balik nomor yang tidak dikenal?",
+    answer:
+      "Tidak perlu, terutama untuk nomor luar negeri yang hanya berdering sekali. Untuk nomor +62 yang terlihat wajar, lebih aman mengirim pesan singkat yang netral atau mencari konteks dulu, misalnya menanyakan kepada kerabat yang mungkin berkepentingan.",
+  },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath="/cek-nomor-tidak-dikenal"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <Navbar client:load />
+  <main id="main" class="pt-16 xs:pt-20 sm:pt-24">
+    <Section>
+      <div class="mx-auto max-w-3xl text-center">
+        <h1 class="text-4xl xs:text-5xl sm:text-6xl font-bold tracking-tight">
+          Lacak Nomor Telepon atau SMS dari Nomor Asing? Langkah Aman untuk Memastikan
+        </h1>
+        <p class="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
+          Telepon atau SMS dari nomor yang tidak ada di kontak memang mengganggu, apalagi
+          jika Anda ingin tahu siapa dan dari mana. Posisi pengirimnya tidak bisa
+          dilihat, tetapi Anda tetap bisa memeriksa operator, status nomor, dan awalan
+          negaranya untuk menentukan langkah berikutnya. Mulailah dengan memasukkan
+          nomornya di bawah ini.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-10 w-full max-w-2xl">
+        <HLRLookup client:load currentPath="/cek-nomor-tidak-dikenal" />
+      </div>
+    </Section>
+
+    <Section background="muted">
+      <article
+        class="prose prose-lg max-w-3xl mx-auto dark:prose-invert [&_a]:text-blue-600 [&_a]:dark:text-blue-400 [&_a]:underline [&_a]:decoration-blue-600/30 [&_a]:dark:decoration-blue-400/30 [&_a]:underline-offset-2 [&_a]:hover:text-blue-700 [&_a]:dark:hover:text-blue-300 [&_a]:hover:decoration-blue-600/60 [&_a]:dark:hover:decoration-blue-400/60 [&_a]:transition-all [&_a]:duration-200"
+      >
+        <h2>Mengenali Awalan Nomor: +62 atau Luar Negeri</h2>
+        <p>
+          Kode +62 adalah kode negara Indonesia. Nomor seluler yang ditulis 0812...
+          akan menjadi +62812... dalam format internasional, yaitu angka 0 di depan
+          diganti +62. Jika yang muncul di layar diawali kode lain, misalnya +1
+          (Amerika Serikat/Kanada), +44 (Inggris), +60 (Malaysia), atau +65 (Singapura),
+          panggilan itu berasal dari jaringan luar negeri.
+        </p>
+        <p>
+          Nomor luar negeri tidak otomatis berbahaya. Bisa saja itu kerabat yang bekerja
+          di luar negeri atau layanan internasional yang Anda pakai. Yang perlu
+          dipertanyakan adalah ketika Anda sama sekali tidak punya hubungan dengan
+          negara tersebut.
+        </p>
+
+        <h2>Cek Operator dan Status Nomor</h2>
+        <p>
+          Pengecekan di atas menampilkan status nomor, operator, dan informasi jaringan.
+          Misalnya, hasil "aktif, operator X" berarti nomor terdaftar di jaringan
+          seluler; itu belum menunjukkan siapa pemiliknya. Hasil "tidak aktif" bisa
+          berarti nomor hanya dipakai sebentar atau ponselnya sedang mati, jadi tidak
+          bisa dijadikan bukti bahwa panggilan tadi tidak pernah terjadi.
+        </p>
+        <p>
+          Cara ini berguna untuk mencocokkan cerita penelepon dengan datanya. Orang yang
+          mengaku petugas sebuah perusahaan tetapi menelepon dari nomor pribadi
+          patut ditanyakan ulang lewat kontak resmi perusahaan itu. Batasannya tetap sama:
+          tidak ada lokasi, nama, atau alamat. Penjelasan lengkapnya ada di artikel
+          tentang
+          <a href="/lacak-lokasi-nomor-hlr">membaca hasil HLR</a>.
+        </p>
+
+        <h2>Kapan Sebaiknya Tidak Mengangkat Telepon</h2>
+        <p>
+          Tidak mengangkat adalah pilihan yang wajar jika:
+        </p>
+        <ul>
+          <li>
+            Anda tidak sedang menunggu telepon dari siapa pun dan nomornya berawalan
+            negara yang asing.
+          </li>
+          <li>Nomor yang sama atau mirip menelepon beberapa kali berturut-turut.</li>
+          <li>Telepon datang di jam tidak lazim tanpa alasan yang jelas.</li>
+        </ul>
+        <p>
+          Jika sudah telanjur mengangkat, tetap tenang. Jangan menyebutkan data pribadi,
+          kode OTP, atau PIN, jangan memasang aplikasi yang diminta, dan akhiri
+          panggilan jika lawan bicara mendesak atau mengancam.
+        </p>
+
+        <h2>Telepon Sekali Dering dan SMS Berisi Tautan</h2>
+        <p>
+          Telepon yang berdering sekali lalu putus dari nomor luar negeri kerap
+          dimaksudkan agar Anda menelepon balik.
+          <!-- TODO-VERIFIKASI: risiko biaya panggilan internasional dari telepon sekali dering — verifikasi sebelum menyebutkan sebagai fakta. -->
+          Panggilan balik semacam itu dapat berujung biaya internasional yang tidak
+          terduga, jadi abaikan saja.
+        </p>
+        <p>
+          SMS berisi tautan juga perlu hati-hati, terutama yang mengabarkan hadiah,
+          paket tertahan, tagihan mendadak, atau akun diblokir. Tautannya bisa
+          mengarah ke halaman tiruan yang meminta data, atau mengunduh file berakhiran
+          APK. Jika Anda ragu pesan itu asli, cari sendiri kontak resmi perusahaan
+          atau lembaga terkait dan tanyakan di sana, jangan lewat nomor di SMS.
+        </p>
+
+        <h2>Memblokir dan Melaporkan Nomor Spam</h2>
+        <p>
+          <!-- TODO-VERIFIKASI: nama menu blokir dan laporkan spam di Android dan iPhone — cocokkan dengan versi terbaru. -->
+          Di ponsel, Anda bisa memblokir nomor dari riwayat panggilan atau dari pesan
+          yang diterima. Banyak aplikasi pesan juga menyediakan opsi melaporkan pesan
+          sebagai spam.
+          <!-- TODO-VERIFIKASI: layanan atau kanal resmi operator untuk melaporkan SMS/telepon spam — cari nama layanan dan prosedur resminya. -->
+          Sebagian operator mungkin menyediakan kanal laporan spam, tetapi namanya
+          sebaiknya Anda cari sendiri di situs resmi operator Anda.
+        </p>
+        <p>
+          Sebelum memblokir, simpan dulu tangkapan layar yang memuat nomor, waktu, dan
+          isi pesan. Jika pesan itu tampaknya bermaksud menipu, lanjutkan dengan membaca
+          panduan untuk
+          <a href="/lacak-nomor-penipu">memastikan apakah nomor itu penipu</a>, termasuk
+          bukti apa saja yang perlu disimpan.
+        </p>
+
+        <h2>Perlukah Menelepon Balik?</h2>
+        <p>
+          Umumnya tidak. Untuk nomor luar negeri yang hanya berdering sekali, jelas lebih
+          aman diabaikan. Untuk nomor +62 yang tampak wajar, kirim pesan singkat yang
+          netral, misalnya menanyakan keperluannya, atau tanyakan dulu kepada keluarga
+          atau rekan yang mungkin berkepentingan.
+        </p>
+        <p>
+          Jika nomor itu ternyata menghubungi Anda juga lewat chat, baca juga panduan
+          tentang
+          <a href="/lacak-wa-nomor">nomor asing yang masuk lewat WhatsApp</a>. Dan kapan
+          pun Anda butuh pemeriksaan cepat,
+          <a href="/lacak-nomor">cek operator dan status nomor</a> bisa dilakukan
+          sebelum Anda memutuskan apa pun.
+        </p>
+      </article>
+    </Section>
+
+    <Section>
+      <div class="mx-auto max-w-3xl">
+        <h2 class="text-3xl xs:text-4xl font-bold tracking-tight text-center">
+          Pertanyaan Seputar Nomor Tidak Dikenal
+        </h2>
+        <div class="mt-10 flex flex-col gap-3">
+          {
+            faqItems.map(({ question, answer }) => (
+              <details class="group rounded-xl border border-border bg-background p-5 open:bg-accent/40">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-base font-semibold sm:text-lg">{question}</h3>
+                  <svg
+                    class="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </summary>
+                <p class="mt-3 text-sm text-muted-foreground sm:text-base">{answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </Section>
+  </main>
+  <CTABanner client:load />
+  <Footer />
+  <WhatsAppButton client:load />
+</Layout>
