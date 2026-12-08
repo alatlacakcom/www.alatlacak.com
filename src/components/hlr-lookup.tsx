@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUp,
   AlertCircle,
@@ -13,10 +13,11 @@ import {
 } from "lucide-react";
 import AITextLoading from "@/components/ai-text-loading";
 import Link from "@/shims/next-link";
-import { relatedPages } from "@/lib/seo-pages";
+import { liveProgramPages } from "@/lib/seo-pages";
 import HlrMap from "@/components/hlr-map";
 import HlrContactTable from "@/components/hlr-contact-table";
 import HlrResultTable from "@/components/hlr-result-table";
+import HlrWhatsAppShare from "@/components/hlr-whatsapp-share";
 import {
   hasCoordinates,
   hlrErrorMessage,
@@ -314,18 +315,6 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
     }
   }, [phoneNumber]);
 
-  const handleReset = useCallback(() => {
-    abortRef.current?.abort();
-    abortRef.current = null;
-    setPhase("idle");
-    setData(null);
-    setGeo(null);
-    setLookupError("");
-    setSubmittedNumber("");
-    setPhoneNumber("");
-    setCooldown(0);
-    requestAnimationFrame(() => document.getElementById("hlr-phone-input")?.focus());
-  }, []);
 
   const handleSubmit = useCallback(
     (e: React.FormEvent<HTMLFormElement>) => {
@@ -349,7 +338,16 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
   const canSubmit =
     phoneNumber.trim().length > 0 && !isLoading && !formLocked && cooldown === 0;
   const notFound = data !== null && isHlrNotFound(data);
-  const recommendations = relatedPages.filter((page) => page.href !== currentPath);
+  // Target acak untuk tombol "Cek nomor lain": di homepage semua 10 halaman
+  // tool; di halaman tool, 9 halaman lainnya (homepage tidak termasuk).
+  // Diacak ulang setiap kali ada nomor baru yang dicek.
+  const randomTarget = useMemo(() => {
+    const pool = currentPath
+      ? liveProgramPages.filter((page) => page.href !== currentPath)
+      : liveProgramPages;
+    if (!pool.length) return null;
+    return pool[Math.floor(Math.random() * pool.length)].href;
+  }, [currentPath, submittedNumber]);
 
   return (
     <div className="w-full text-left">
@@ -481,6 +479,7 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
                   <HlrResultTable data={data} geoProvince={geo?.province} />
                   <LocationSection data={data} geo={geo} />
                   <HlrContactTable data={data} />
+                  <HlrWhatsAppShare data={data} geoProvince={geo?.province} />
                 </>
               )}
 
@@ -490,31 +489,14 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
                 </p>
               )}
 
-              {phase === "done" && (
-                <div className="mt-4 animate-fade-in">
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80 transition-colors hover:bg-muted"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                    Cek nomor lain
-                  </button>
-                  <p className="mt-4 text-xs font-medium text-muted-foreground">
-                    Jelajahi topik terkait:
-                  </p>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {recommendations.map((page) => (
-                      <Link
-                        key={page.href}
-                        href={page.href}
-                        className="inline-flex items-center rounded-full border border-border px-3 py-1 text-xs text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
-                      >
-                        {page.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
+              {phase === "done" && randomTarget && (
+                <Link
+                  href={randomTarget}
+                  className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80 transition-colors hover:bg-muted animate-fade-in"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  Cek nomor lain
+                </Link>
               )}
             </div>
           </div>
