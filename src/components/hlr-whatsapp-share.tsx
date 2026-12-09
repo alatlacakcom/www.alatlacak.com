@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, MessageCircle } from "lucide-react";
+import { Check, Share2 } from "lucide-react";
 import {
   hlrOperatorName,
   hlrPlaceName,
@@ -57,46 +57,36 @@ export default function HlrWhatsAppShare({
 
   const text = whatsappResultText(data, geoProvince);
 
-  const copy = async () => {
+  const share = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "Hasil cek nomor HP", text });
+        return;
+      } catch {
+        // dibatalkan user atau share gagal — lanjut ke fallback clipboard
+      }
+    }
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
-      // clipboard tidak tersedia — user bisa menyeleksi teks manual
+      // clipboard tidak tersedia — user bisa menyalin manual
     }
   };
 
   return (
-    <div className="mt-4 animate-fade-in overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-      <div className="flex items-center justify-between gap-3 border-b border-border bg-muted px-4 py-2.5 sm:px-5">
-        <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-          <MessageCircle
-            className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
-            aria-hidden="true"
-          />
-          Format WhatsApp
-        </h3>
-        <button
-          type="button"
-          onClick={copy}
-          aria-label={copied ? "Teks disalin" : "Salin teks untuk WhatsApp"}
-          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
-        >
-          {copied ? (
-            <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-          ) : (
-            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-          )}
-          {copied ? "Tersalin" : "Salin"}
-        </button>
-      </div>
-      <pre className="whitespace-pre-wrap break-words px-4 py-4 font-mono text-[13px] leading-relaxed text-foreground sm:px-5">
-        {text}
-      </pre>
-      <p className="border-t border-border px-4 py-2.5 text-xs text-muted-foreground sm:px-5">
-        Tempel ke WhatsApp — format *tebal* dan _miring_ akan tampil otomatis.
-      </p>
-    </div>
+    <button
+      type="button"
+      onClick={share}
+      className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-500/20 animate-fade-in"
+    >
+      {copied ? (
+        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+      ) : (
+        <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+      )}
+      {copied ? "Tersalin — tempel di WhatsApp" : "Bagikan hasil"}
+    </button>
   );
 }
