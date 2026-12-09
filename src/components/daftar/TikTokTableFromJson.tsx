@@ -16,18 +16,18 @@ import idData from "@/data/100-tiktok-indonesia.json";
 
 import type { TikTokRecord } from "./TikTokTable";
 
-type DatasetKey = 
-  | "bangladesh" 
-  | "brazil" 
-  | "egypt" 
-  | "global" 
-  | "india" 
-  | "mexico" 
-  | "nigeria" 
-  | "pakistan" 
-  | "philippines" 
-  | "russia" 
-  | "usa" 
+type DatasetKey =
+  | "bangladesh"
+  | "brazil"
+  | "egypt"
+  | "global"
+  | "india"
+  | "mexico"
+  | "nigeria"
+  | "pakistan"
+  | "philippines"
+  | "russia"
+  | "usa"
   | "vietnam"
   | "tiktok";
 
@@ -49,11 +49,10 @@ const datasets: Record<DatasetKey, TikTokRecord[]> = {
 
 interface TikTokTableFromJsonProps {
   src: DatasetKey;
-  lang?: 'id' | 'en';
+  lang?: "id" | "en";
 }
 
-export default function TikTokTableFromJson({ src, lang = 'id' }: TikTokTableFromJsonProps) {
+export default function TikTokTableFromJson({ src, lang = "id" }: TikTokTableFromJsonProps) {
   const data = datasets[src] || [];
   return <TikTokTableFromJsonTable data={data} lang={lang} />;
 }
-

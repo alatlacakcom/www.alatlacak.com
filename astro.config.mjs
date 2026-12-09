@@ -14,7 +14,9 @@ import rehypeHighlight from "rehype-highlight";
 export default defineConfig({
   site: "https://www.alatlacak.com",
   output: "static",
-  adapter: vercel(),
+  adapter: vercel({
+    webAnalytics: { enabled: true },
+  }),
   vite: {
     plugins: [tailwindcss()],
     resolve: {

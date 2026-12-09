@@ -109,8 +109,6 @@ export const serviceInfo = [
   },
 ];
 
-
-
 const ServiceInfo = () => {
   return (
     <div

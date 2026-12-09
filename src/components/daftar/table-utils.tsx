@@ -39,7 +39,9 @@ export function makeProfileImage(
   if (!cleanSrc) {
     return (
       <div className={profileClassName} style={style}>
-        <span className="text-xs" aria-hidden="true">?</span>
+        <span className="text-xs" aria-hidden="true">
+          ?
+        </span>
       </div>
     );
   }

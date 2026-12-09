@@ -82,14 +82,9 @@ export const faq = [
   },
 ];
 
-
-
 const FAQ = () => {
   return (
-    <div
-      id="faq"
-      className="min-h-screen flex items-center justify-center px-6 py-12 xs:py-20"
-    >
+    <div id="faq" className="min-h-screen flex items-center justify-center px-6 py-12 xs:py-20">
       <div className="max-w-(--breakpoint-lg)">
         <h2 className="text-3xl xs:text-4xl md:text-5xl leading-[1.15]! font-bold tracking-tight text-center">
           FAQ
@@ -100,10 +95,7 @@ const FAQ = () => {
 
         <div className="mt-12 grid md:grid-cols-2 bg-background rounded-xl overflow-hidden outline outline-[1px] outline-border outline-offset-[-1px]">
           {faq.map(({ question, answer, icon: Icon }) => (
-            <details
-              key={question}
-              className="group border p-6 -mt-px -ml-px open:bg-accent/40"
-            >
+            <details key={question} className="group border p-6 -mt-px -ml-px open:bg-accent/40">
               <summary className="flex cursor-pointer list-none items-start gap-3 [&::-webkit-details-marker]:hidden">
                 <div className="h-8 w-8 xs:h-10 xs:w-10 shrink-0 flex items-center justify-center rounded-full bg-accent">
                   <Icon className="h-4 w-4 xs:h-6 xs:w-6" />

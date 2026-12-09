@@ -15,7 +15,7 @@ export default function CTABanner() {
           duration={3}
           className={cn(
             "[mask-image:radial-gradient(400px_circle_at_right,white,rgba(255,255,255,0.6),transparent)]",
-            "inset-x-0 inset-y-[-30%] h-[200%] skew-y-12"
+            "inset-x-0 inset-y-[-30%] h-[200%] skew-y-12",
           )}
         />
         <AnimatedGridPattern
@@ -24,16 +24,14 @@ export default function CTABanner() {
           duration={3}
           className={cn(
             "[mask-image:radial-gradient(400px_circle_at_top_left,white,rgba(255,255,255,0.6),transparent)]",
-            "inset-x-0 inset-y-0 h-[200%] skew-y-12"
+            "inset-x-0 inset-y-0 h-[200%] skew-y-12",
           )}
         />
         <div className="relative z-0 flex flex-col gap-3">
-          <h2 className="text-3xl md:text-4xl font-semibold">
-            Mulai cek nomor HLR sekarang 
-          </h2>
+          <h2 className="text-3xl md:text-4xl font-semibold">Mulai cek nomor HLR sekarang</h2>
           <p className="mt-2 text-base md:text-lg">
-            Dapatkan informasi asal operator dan perkiraan lokasi registrasi SIM.
-            Transparan, cepat, dan ramah privasi.
+            Dapatkan informasi asal operator dan perkiraan lokasi registrasi SIM. Transparan, cepat,
+            dan ramah privasi.
           </p>
         </div>
         <div className="relative z-0 mt-14 flex flex-col sm:flex-row gap-4">

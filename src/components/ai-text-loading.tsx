@@ -10,12 +10,7 @@
  * @github: https://github.com/kokonut-labs/kokonutui
  */
 
-import {
-  AnimatePresence,
-  MotionConfig,
-  motion,
-  type Variants,
-} from "motion/react";
+import { AnimatePresence, MotionConfig, motion, type Variants } from "motion/react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -60,13 +55,7 @@ const letterVariants = {
 } satisfies Variants;
 
 export default function AITextLoading({
-  texts = [
-    "Thinking...",
-    "Processing...",
-    "Analyzing...",
-    "Computing...",
-    "Almost...",
-  ],
+  texts = ["Thinking...", "Processing...", "Analyzing...", "Computing...", "Almost..."],
   className,
   interval = 1500,
   label = "Loading",
@@ -96,10 +85,7 @@ export default function AITextLoading({
     // Counts from zero each time it's turned on, not from the last run.
     setSeconds(0);
     const startedAt = Date.now();
-    const timer = setInterval(
-      () => setSeconds(Math.floor((Date.now() - startedAt) / 1000)),
-      500
-    );
+    const timer = setInterval(() => setSeconds(Math.floor((Date.now() - startedAt) / 1000)), 500);
     return () => clearInterval(timer);
   }, [showElapsed]);
 
@@ -108,7 +94,7 @@ export default function AITextLoading({
       aria-live="polite"
       className={cn(
         "flex items-baseline justify-center gap-3 font-bold text-3xl text-neutral-950 dark:text-white",
-        className
+        className,
       )}
     >
       {/* React hoists and dedupes this, so several loaders share one copy. */}

@@ -42,9 +42,7 @@ export default function PhoneTable({ data }: { data: PhoneRecord[] }) {
             className="h-11"
           />
         </div>
-        <div className="text-sm text-muted-foreground">
-          Menampilkan {filtered.length} item
-        </div>
+        <div className="text-sm text-muted-foreground">Menampilkan {filtered.length} item</div>
       </div>
 
       <div className="overflow-x-auto rounded-lg border bg-background">
@@ -61,7 +59,9 @@ export default function PhoneTable({ data }: { data: PhoneRecord[] }) {
             {filtered.map((p) => (
               <tr key={p.id} className="border-t">
                 <td className="px-4 py-3 whitespace-nowrap">{p.id}</td>
-                <td className="px-4 py-3 whitespace-nowrap font-medium text-foreground">{p.nama}</td>
+                <td className="px-4 py-3 whitespace-nowrap font-medium text-foreground">
+                  {p.nama}
+                </td>
                 <td className="px-4 py-3 whitespace-nowrap">{p.tahun}</td>
                 <td className="px-4 py-3 whitespace-nowrap">{formatIDR(p.harga)}</td>
               </tr>
@@ -79,5 +79,3 @@ export default function PhoneTable({ data }: { data: PhoneRecord[] }) {
     </div>
   );
 }
-
-

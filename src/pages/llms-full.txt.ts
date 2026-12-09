@@ -14,9 +14,7 @@ export const GET: APIRoute = async () => {
     .map((item) => `### ${item.question}\n\n${item.answer}`)
     .join("\n\n");
 
-  const faqSection = faq
-    .map((item) => `### ${item.question}\n\n${item.answer}`)
-    .join("\n\n");
+  const faqSection = faq.map((item) => `### ${item.question}\n\n${item.answer}`).join("\n\n");
 
   const postsSection = posts
     .map((post) => {

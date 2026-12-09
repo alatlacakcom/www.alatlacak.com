@@ -19,10 +19,9 @@ export default function WhatsAppButton() {
     const footer = document.getElementById("site-footer");
     if (!footer) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(!entry.isIntersecting),
-      { threshold: 0.1 },
-    );
+    const observer = new IntersectionObserver(([entry]) => setVisible(!entry.isIntersecting), {
+      threshold: 0.1,
+    });
     observer.observe(footer);
     return () => observer.disconnect();
   }, []);
