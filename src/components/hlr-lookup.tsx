@@ -184,6 +184,15 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
     return () => abortRef.current?.abort();
   }, []);
 
+  // Auto-focus input hanya saat datang lewat tombol "Cek nomor lain"
+  // (link membawa #focus). Hash tidak dikirim ke server jadi tidak
+  // memengaruhi SEO/canonical. Kunjungan biasa tidak auto-focus.
+  useEffect(() => {
+    if (!isMounted || window.location.hash !== "#focus") return;
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    requestAnimationFrame(() => document.getElementById("hlr-phone-input")?.focus());
+  }, [isMounted]);
+
   useEffect(() => {
     if (cooldown <= 0) return;
     const id = window.setTimeout(() => setCooldown((value) => value - 1), 1000);
@@ -521,7 +530,7 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
 
               {phase === "done" && randomTarget && (
                 <Link
-                  href={randomTarget}
+                  href={`${randomTarget}#focus`}
                   className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80 transition-colors hover:bg-muted animate-fade-in"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
