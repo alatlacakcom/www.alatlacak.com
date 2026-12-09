@@ -236,8 +236,7 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
         });
         const payload = (await res.json().catch(() => null)) as HlrResponse | null;
         if (!payload?.success || !payload.data) {
-          const message =
-            payload && !payload.success ? payload.error?.message : undefined;
+          const message = payload && !payload.success ? payload.error?.message : undefined;
           return { error: message ?? "Nomor tidak ditemukan" };
         }
         const d = payload.data;
@@ -301,8 +300,7 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
         setData(result);
 
         const place =
-          hlrPlaceName(result.location, result.country) ??
-          hlrPlaceName(result.hlr, result.country);
+          hlrPlaceName(result.location, result.country) ?? hlrPlaceName(result.hlr, result.country);
         // Selalu geocode nama kota yang tampil: koordinat mentah HLR bisa
         // saja tidak cocok dengan label lokasi (kasus Medan -> Sumedang).
         if (place) {
@@ -344,7 +342,6 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
     }
   }, [phoneNumber]);
 
-
   // Target acak untuk tombol "Cek nomor lain": di homepage semua 10 halaman
   // tool; di halaman tool, 9 halaman lainnya (homepage tidak termasuk).
   // Diacak ulang setiap kali ada nomor baru yang dicek.
@@ -375,8 +372,7 @@ export default function HLRLookup({ currentPath }: HLRLookupProps) {
 
   const isLoading = phase === "loading";
   const formLocked = phase === "done" && data !== null;
-  const canSubmit =
-    phoneNumber.trim().length > 0 && !isLoading && !formLocked && cooldown === 0;
+  const canSubmit = phoneNumber.trim().length > 0 && !isLoading && !formLocked && cooldown === 0;
   const notFound = data !== null && isHlrNotFound(data);
 
   return (

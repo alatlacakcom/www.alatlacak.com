@@ -167,7 +167,6 @@
 
 @layer base {
   :root {
-
     --background: hsl(0 0% 100%);
 
     --foreground: hsl(0 0% 3.9%);
@@ -219,13 +218,9 @@
     --chart-5: hsl(27 87% 67%);
 
     --radius: 0.5rem;
-
-
   }
 
   .dark {
-
-
     --background: hsl(0 0% 6.9%);
 
     --foreground: hsl(0 0% 98%);
@@ -272,11 +267,9 @@
 
     --chart-4: hsl(280 65% 60%);
 
-    --chart-5: hsl(340 75% 55%)
+    --chart-5: hsl(340 75% 55%);
   }
 }
-
-
 
 @layer base {
   * {
@@ -300,16 +293,21 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  
+
   .line-clamp-3 {
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  
+
   .bg-gradient-radial {
-    background: radial-gradient(circle at center, var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to));
+    background: radial-gradient(
+      circle at center,
+      var(--tw-gradient-from),
+      var(--tw-gradient-via),
+      var(--tw-gradient-to)
+    );
   }
 }
 
@@ -411,7 +409,6 @@
   }
 }
 
-
 article.singlePost h3 {
   margin-top: 2em !important;
 }
@@ -428,11 +425,19 @@ article.singlePost hr {
   animation: marquee 40s linear infinite;
   will-change: transform;
 }
-.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
 @keyframes marquee {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
+  .marquee-track {
+    animation: none;
+  }
 }

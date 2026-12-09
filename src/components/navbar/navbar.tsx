@@ -45,14 +45,8 @@ const Navbar = ({ variant = "fixed" }: NavbarProps) => {
           >
             Masuk
           </Button> */}
-          <Button
-            asChild
-            className="hidden md:inline-flex"
-            aria-label="Mulai cek nomor"
-          >
-            <a href="https://track.alatlacak.com">
-              Lacak Lokasi
-            </a>
+          <Button asChild className="hidden md:inline-flex" aria-label="Mulai cek nomor">
+            <a href="https://track.alatlacak.com">Lacak Lokasi</a>
           </Button>
 
           {/* Mobile Menu */}

@@ -43,7 +43,10 @@ async function throttledFetch(url: string): Promise<Response> {
   if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
   lastRequestAt = Date.now();
   return fetch(url, {
-    headers: { "User-Agent": "alatlacak.com HLR lookup (https://www.alatlacak.com)", Accept: "application/json" },
+    headers: {
+      "User-Agent": "alatlacak.com HLR lookup (https://www.alatlacak.com)",
+      Accept: "application/json",
+    },
     signal: AbortSignal.timeout(10_000),
   });
 }

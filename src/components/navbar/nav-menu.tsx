@@ -79,9 +79,7 @@ export const NavMenu = (props: NavigationMenuProps) => {
           </NavigationMenuItem>
         ) : (
           <NavigationMenuItem>
-            <NavigationMenuTrigger className={triggerClass}>
-              Lacak Nomor
-            </NavigationMenuTrigger>
+            <NavigationMenuTrigger className={triggerClass}>Lacak Nomor</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid w-[36rem] grid-cols-2 gap-1 p-3">
                 {seoPages.map((page) => (
@@ -91,12 +89,8 @@ export const NavMenu = (props: NavigationMenuProps) => {
                         href={page.href}
                         className="block rounded-md px-3 py-2 transition-colors hover:bg-accent"
                       >
-                        <div className="text-sm font-medium text-foreground">
-                          {page.label}
-                        </div>
-                        <div className="text-xs text-muted-foreground">
-                          {page.desc}
-                        </div>
+                        <div className="text-sm font-medium text-foreground">{page.label}</div>
+                        <div className="text-xs text-muted-foreground">{page.desc}</div>
                       </Link>
                     </NavigationMenuLink>
                   </li>

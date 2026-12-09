@@ -13,5 +13,3 @@ export default function PhoneTableFromJson({ src }: { src: DatasetKey }) {
   const data = datasets[src];
   return <PhoneTable data={data} />;
 }
-
-

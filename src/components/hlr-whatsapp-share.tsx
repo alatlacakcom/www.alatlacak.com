@@ -16,16 +16,11 @@ import {
  */
 export function whatsappResultText(data: HlrData, geoProvince?: string | null): string {
   const operator = hlrOperatorName(data);
-  const city =
-    hlrPlaceName(data.location, data.country) ?? hlrPlaceName(data.hlr, data.country);
+  const city = hlrPlaceName(data.location, data.country) ?? hlrPlaceName(data.hlr, data.country);
   const province = data.province?.trim() || geoProvince?.trim() || null;
   const simCard = normalizeSimCard(data.sim_card);
   const status =
-    data.number_status === true
-      ? "Aktif"
-      : data.number_status === false
-        ? "Tidak Aktif"
-        : "—";
+    data.number_status === true ? "Aktif" : data.number_status === false ? "Tidak Aktif" : "—";
 
   return [
     "*HASIL CEK NOMOR HP*",

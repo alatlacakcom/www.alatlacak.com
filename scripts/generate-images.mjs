@@ -148,9 +148,7 @@ async function textWidthPx(text, size, weight = 700, letterSpacing = 0) {
     `<text x="${pad}" y="${Math.round(size * 2)}" font-family="${FONT}" font-size="${size}" ` +
     `font-weight="${weight}" letter-spacing="${letterSpacing}" fill="#fff">${xmlEscape(text)}</text></svg>`;
 
-  const { data, info } = await sharp(Buffer.from(svg))
-    .raw()
-    .toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(Buffer.from(svg)).raw().toBuffer({ resolveWithObject: true });
 
   const ch = info.channels;
   let minX = Infinity;
@@ -359,11 +357,7 @@ async function main() {
   );
 
   const fallback = { title: "AlatLacak — Cek HLR & Lokasi Nomor HP", tags: ["blog"], lang: "id" };
-  await render(
-    await buildSvg({ ...fallback, variant: "og" }),
-    join(ogDir, "default.png"),
-    "png",
-  );
+  await render(await buildSvg({ ...fallback, variant: "og" }), join(ogDir, "default.png"), "png");
   await render(
     await buildSvg({ ...fallback, variant: "thumb" }),
     join(thumbDir, "default.webp"),

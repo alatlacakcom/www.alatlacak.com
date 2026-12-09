@@ -32,21 +32,24 @@ function sourceBadge(data: HlrData): SourceBadge {
     return {
       label: "Live Prefix",
       icon: WandSparkles,
-      className: "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300",
+      className:
+        "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300",
     };
   }
   if (source === "manual" || source === "prefix") {
     return {
       label: "PREFIX",
       icon: WandSparkles,
-      className: "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300",
+      className:
+        "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300",
     };
   }
   if (source === "none") {
     return {
       label: "Tidak ditemukan",
       icon: PhoneOff,
-      className: "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-500/30 dark:bg-slate-500/10 dark:text-slate-300",
+      className:
+        "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-500/30 dark:bg-slate-500/10 dark:text-slate-300",
     };
   }
   const mark = hlrMapMark(data);
@@ -54,31 +57,55 @@ function sourceBadge(data: HlrData): SourceBadge {
     return {
       label: "Live Prefix",
       icon: WandSparkles,
-      className: "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300",
+      className:
+        "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300",
     };
   }
   if (mark === "🗺️") {
     return {
       label: "Database",
       icon: Database,
-      className: "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300",
+      className:
+        "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300",
     };
   }
   return {
     label: "Data HLR",
     icon: CircleSlash,
-    className: "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-500/30 dark:bg-slate-500/10 dark:text-slate-300",
+    className:
+      "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-500/30 dark:bg-slate-500/10 dark:text-slate-300",
   };
 }
 
 const OPERATOR_CHIP: [RegExp, string][] = [
-  [/telkomsel/i, "border-red-200 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"],
-  [/indosat/i, "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"],
-  [/\bxl\b/i, "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300"],
-  [/\btri\b/i, "border-fuchsia-200 bg-fuchsia-50 text-fuchsia-700 dark:border-fuchsia-500/30 dark:bg-fuchsia-500/10 dark:text-fuchsia-300"],
-  [/smartfren/i, "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"],
-  [/axis/i, "border-yellow-200 bg-yellow-50 text-yellow-800 dark:border-yellow-500/30 dark:bg-yellow-500/10 dark:text-yellow-300"],
-  [/by\.?u/i, "border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-500/30 dark:bg-teal-500/10 dark:text-teal-300"],
+  [
+    /telkomsel/i,
+    "border-red-200 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300",
+  ],
+  [
+    /indosat/i,
+    "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300",
+  ],
+  [
+    /\bxl\b/i,
+    "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300",
+  ],
+  [
+    /\btri\b/i,
+    "border-fuchsia-200 bg-fuchsia-50 text-fuchsia-700 dark:border-fuchsia-500/30 dark:bg-fuchsia-500/10 dark:text-fuchsia-300",
+  ],
+  [
+    /smartfren/i,
+    "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300",
+  ],
+  [
+    /axis/i,
+    "border-yellow-200 bg-yellow-50 text-yellow-800 dark:border-yellow-500/30 dark:bg-yellow-500/10 dark:text-yellow-300",
+  ],
+  [
+    /by\.?u/i,
+    "border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-500/30 dark:bg-teal-500/10 dark:text-teal-300",
+  ],
 ];
 
 function operatorChipClass(operator: string | null): string {
@@ -114,7 +141,10 @@ function CopyPhone({ phone }: { phone: string }) {
       {copied ? (
         <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
       ) : (
-        <Copy className="h-3.5 w-3.5 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+        <Copy
+          className="h-3.5 w-3.5 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
+          aria-hidden="true"
+        />
       )}
     </button>
   );
@@ -158,8 +188,7 @@ export default function HlrResultTable({
   let rows: Row[] = [];
   if (data && !isHlrNotFound(data)) {
     const operator = hlrOperatorName(data);
-    const city =
-      hlrPlaceName(data.location, data.country) ?? hlrPlaceName(data.hlr, data.country);
+    const city = hlrPlaceName(data.location, data.country) ?? hlrPlaceName(data.hlr, data.country);
     const province = data.province?.trim() || geoProvince?.trim() || null;
     const mark = hlrMapMark(data);
     const markLabel = mark === "📍" ? "data live" : mark === "🗺️" ? "database" : null;
@@ -257,9 +286,7 @@ export default function HlrResultTable({
                     row.label
                   )}
                 </th>
-                <td className="wrap-break-word px-4 py-2.5 text-foreground sm:py-3">
-                  {row.value}
-                </td>
+                <td className="wrap-break-word px-4 py-2.5 text-foreground sm:py-3">{row.value}</td>
               </tr>
             ))}
           </tbody>

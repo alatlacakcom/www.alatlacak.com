@@ -65,7 +65,6 @@ const testimonials = [
 const testimonialsFirst = testimonials.slice(0, 3);
 const testimonialsSecond = testimonials.slice(3);
 
-
 const Testimonials = () => (
   <div id="testimonials" className="flex justify-center items-center py-20">
     <div className="h-full w-full">
@@ -101,11 +100,13 @@ const TestimonialList = ({ testimonials: items }: { testimonials: typeof testimo
           </Avatar>
           <div>
             <p className="text-lg font-semibold">{testimonial.name}</p>
-            <p className="text-sm font-medium text-gray-700 dark:text-gray-300">{testimonial.number}</p>
+            <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
+              {testimonial.number}
+            </p>
           </div>
         </div>
         <Button variant="ghost" size="icon" asChild>
-            <Link href="/contact" aria-label="Kontak">
+          <Link href="/contact" aria-label="Kontak">
             <MailIcon className="w-4 h-4" />
           </Link>
         </Button>
@@ -115,12 +116,7 @@ const TestimonialList = ({ testimonials: items }: { testimonials: typeof testimo
   ));
 
 const MailIcon = (props: ComponentProps<"svg">) => (
-  <svg
-    role="img"
-    viewBox="0 0 24 24"
-    xmlns="http://www.w3.org/2000/svg"
-    {...props}
-  >
+  <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>
     <title>Message</title>
     <path
       fill="currentColor"

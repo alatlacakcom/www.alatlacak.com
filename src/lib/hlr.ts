@@ -43,7 +43,8 @@ export interface GeoResult {
   city: string | null;
 }
 
-export type GeoResponse = { success: true; data: GeoResult } | { success: false; error: { code: string } };
+export type GeoResponse =
+  { success: true; data: GeoResult } | { success: false; error: { code: string } };
 
 const ERROR_MESSAGES: Record<string, string> = {
   INVALID_PHONE: "Format nomor tidak valid.",

@@ -30,9 +30,7 @@ function seededRandom(seed: number): () => number {
 /** Acak huruf (panjang & spasi tetap) agar inspect element tidak menemukan teks. */
 function scramble(text: string, rand: () => number): string {
   return [...text]
-    .map((ch) =>
-      ch === " " ? " " : String.fromCharCode(97 + Math.floor(rand() * 26)),
-    )
+    .map((ch) => (ch === " " ? " " : String.fromCharCode(97 + Math.floor(rand() * 26))))
     .join("");
 }
 

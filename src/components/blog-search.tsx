@@ -131,9 +131,7 @@ export default function BlogSearch({ posts, tags }: BlogSearchProps) {
   const isSearching = trimmedQuery.length > 1;
 
   const results = useMemo(() => {
-    const base = isSearching
-      ? fuse.search(trimmedQuery).map((result) => result.item)
-      : posts;
+    const base = isSearching ? fuse.search(trimmedQuery).map((result) => result.item) : posts;
     return activeTag ? base.filter((post) => post.tags.includes(activeTag)) : base;
   }, [activeTag, fuse, isSearching, posts, trimmedQuery]);
 
